@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한겨레 지역회복력평가 — 7개 지자체 예산·축제·핵심사업 비교 대시보드</title>
+<style>
+  :root{
+    --bg:#f5f3ee; --panel:#ffffff; --ink:#1c1c1c; --sub:#5b5b5b;
+    --line:#e4e0d6; --accent:#c0392b; --accent2:#1f6f5c; --warn:#b8860b;
+    --chip:#efe9dc; --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:17px;}
+  header{padding:32px 28px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf8,#f5f3ee);}
+  header h1{margin:0 0 8px;font-size:30px;letter-spacing:-.3px;}
+  header p{margin:0;color:var(--sub);font-size:16.5px;line-height:1.65;}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:13px;padding:3px 10px;border-radius:20px;margin-right:8px;vertical-align:middle;font-weight:600;}
+  nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 28px;overflow-x:auto;}
+  nav button{border:none;background:transparent;padding:16px 16px;font-size:17px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:700;}
+  nav button.active{color:var(--accent);border-bottom-color:var(--accent);}
+  main{max-width:1240px;margin:0 auto;padding:28px;}
+  section{display:none;}
+  section.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+  .grid{display:grid;gap:18px;}
+  .grid.cols2{grid-template-columns:1fr 1fr;}
+  .grid.cols3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:900px){.grid.cols2,.grid.cols3{grid-template-columns:1fr;}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow);}
+  .card h3{margin:0 0 6px;font-size:19px;}
+  .card .muni-meta{color:var(--sub);font-size:15px;margin-bottom:12px;line-height:1.6;}
+  table{width:100%;border-collapse:collapse;font-size:16px;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.3px;}
+  tr:hover td{background:#faf8f2;}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
+  .tag{display:inline-block;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:700;}
+  .tag.ok{background:#e5f3ed;color:var(--accent2);}
+  .tag.est{background:#fdf3e0;color:var(--warn);}
+  .tag.no{background:#f6e8e6;color:var(--accent);}
+  .chartwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:var(--shadow);}
+  .chartwrap h3{margin:0 0 16px;font-size:18px;}
+  h2.section-title{font-size:22px;margin:0 0 6px;}
+  .lead{color:var(--sub);font-size:16px;margin:0 0 20px;max-width:880px;line-height:1.65;}
+  .callout{background:#fff8ec;border:1px solid #ecd9a8;border-radius:10px;padding:16px 18px;font-size:15.5px;margin-bottom:20px;line-height:1.65;}
+  .callout b{color:var(--warn);}
+  .festival-list{list-style:none;margin:0;padding:0;}
+  .festival-list li{padding:12px 0;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.55;}
+  .festival-list li:last-child{border-bottom:none;}
+  .festival-list .fname{font-weight:800;font-size:16.5px;}
+  .festival-list .fmeta{color:var(--sub);font-size:14px;}
+  ul.plain{margin:8px 0 0;padding-left:20px;font-size:15.5px;line-height:1.6;}
+  ul.plain li{margin-bottom:6px;}
+  .barchart-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+  .barchart-label{width:120px;flex:none;font-weight:700;font-size:15.5px;}
+  .barchart-track{flex:1;background:#eeebe0;border-radius:7px;height:26px;overflow:hidden;}
+  .barchart-fill{height:100%;border-radius:7px;transition:width .4s ease;}
+  .barchart-value{width:200px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:15px;color:var(--sub);font-weight:700;}
+  @media(max-width:640px){.barchart-label{width:74px;font-size:13.5px;}.barchart-value{width:120px;font-size:13px;}}
+  .src{font-size:13px;color:#8b8b8b;margin-top:16px;line-height:1.7;}
+  .src a{color:#8b8b8b;}
+  .pitch{border-left:5px solid var(--accent);padding:12px 16px;background:#fbf3f0;border-radius:0 8px 8px 0;margin-top:12px;font-size:15.5px;line-height:1.6;}
+  footer{padding:30px 28px 60px;color:var(--sub);font-size:14px;max-width:1240px;margin:0 auto;line-height:1.6;}
+  .toggle-src{cursor:pointer;color:var(--accent2);font-size:14px;text-decoration:underline;user-select:none;font-weight:600;}
+  .src-box{display:none;margin-top:10px;font-size:13px;color:#8b8b8b;line-height:1.7;}
+  .src-box.open{display:block;}
+
+  /* --- 지자체 선택 칩 --- */
+  .muni-selector{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+  .muni-chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink);transition:.15s;text-align:left;line-height:1.4;}
+  .muni-chip:hover{border-color:var(--accent);}
+  .muni-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow);}
+  .muni-chip .chip-sub{display:block;font-size:12.5px;font-weight:600;opacity:.85;margin-top:3px;}
+  .muni-chip.no-data{opacity:.75;}
+
+  /* --- 축제 상세 패널 --- */
+  .fest-detail-head{margin-bottom:18px;}
+  .fest-detail-head h3{font-size:26px;margin:0 0 6px;}
+  .fest-detail-head .muni-meta{font-size:16px;}
+  .fest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  @media(max-width:820px){.fest-grid{grid-template-columns:1fr;}}
+  .fest-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);}
+  .fest-card .fname{font-size:20px;font-weight:800;margin:0 0 6px;line-height:1.3;}
+  .fest-card .fdesc{font-size:14.5px;color:var(--sub);margin-bottom:16px;}
+  .fest-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  .fest-stats .stat{background:#f6f4ea;border-radius:12px;padding:12px 8px;text-align:center;}
+  .fest-stats .stat .stat-label{font-size:12.5px;color:var(--sub);font-weight:700;margin-bottom:5px;letter-spacing:.2px;}
+  .fest-stats .stat .stat-value{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all;}
+  @media(max-width:520px){.fest-stats{grid-template-columns:1fr 1fr;}}
+  .fest-contact{font-size:14.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:12px;margin-top:2px;}
+  .fest-contact b{color:var(--ink);}
+
+  /* --- 평가 선정사유 박스 & 우선순위 배지 --- */
+  .eval-box{background:#eef3f1;border:1px solid #cfe0da;border-radius:10px;padding:16px 18px;margin-bottom:18px;font-size:15px;line-height:1.65;}
+  .eval-box .eval-tag{display:inline-block;background:var(--accent2);color:#fff;font-size:13px;font-weight:800;padding:4px 11px;border-radius:7px;margin-right:8px;}
+  .eval-box .eval-runnerup{display:block;margin-top:8px;font-size:13.5px;color:var(--sub);}
+  .tier-badge{display:inline-block;font-size:13.5px;font-weight:800;padding:5px 12px;border-radius:9px;margin-bottom:12px;}
+  .tier-badge.t1{background:#fdecea;color:#a3241c;border:1.5px solid #f0a49c;}
+  .tier-badge.t2{background:#fff4e0;color:#8a5a00;border:1.5px solid #eeca85;}
+  .tier-badge.t3{background:#eeeeee;color:#666;border:1.5px solid #dcdcdc;}
+  .story-note{font-size:13.5px;color:#1a5aa6;margin-top:12px;background:#eaf2fb;border-radius:9px;padding:10px 12px;border-left:4px solid #2f6fb3;line-height:1.55;}
+  .story-note b{color:#0f3d73;}
+
+  /* --- 예산 인포그래픽 카드 --- */
+  .budget-grid{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));}
+  .budget-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);}
+  .budget-card .bc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;}
+  .budget-card .bc-name{font-size:21px;font-weight:800;line-height:1.3;}
+  .budget-card .bc-meta{font-size:13px;color:var(--sub);margin-top:3px;}
+  .budget-card .bc-kind{background:var(--chip);color:var(--ink);font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap;flex:none;}
+  .budget-stat-main{margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line);}
+  .budget-stat-main .bc-label{font-size:12.5px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+  .budget-stat-main .bc-value{font-size:30px;font-weight:800;color:var(--accent);line-height:1.3;}
+  .budget-stat-main .bc-change{display:inline-block;font-size:13px;font-weight:800;padding:3px 9px;border-radius:7px;margin-left:8px;vertical-align:middle;}
+  .budget-stat-main .bc-change.up{background:#fdecea;color:#a3241c;}
+  .budget-stat-main .bc-change.down{background:#e5f3ed;color:var(--accent2);}
+  .budget-stat-main .bc-change.na{background:#eee;color:#777;}
+  .budget-stat-main .bc-note{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.55;}
+  .budget-culture .bc-label{font-size:12.5px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+  .budget-culture .bc-culture-row{display:flex;align-items:center;gap:12px;margin-top:9px;}
+  .budget-culture .bc-culture-value{font-size:18px;font-weight:800;color:var(--accent2);white-space:nowrap;flex:none;}
+  .budget-culture .bc-culture-track{flex:1;background:#eeebe0;border-radius:7px;height:16px;overflow:hidden;}
+  .budget-culture .bc-culture-fill{height:100%;background:var(--accent2);border-radius:7px;}
+  .budget-culture .bc-culture-pct{flex:none;font-size:14px;font-weight:800;color:var(--ink);width:52px;text-align:right;}
+  .budget-culture .bc-note{font-size:12.5px;color:var(--sub);margin-top:9px;line-height:1.55;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">한겨레 지역회복력평가</div><span style="font-size:13px;color:var(--sub);">영업 지원 대시보드 (내부용) · 2026.7.25 기준 조사</span>
+  <h1>7개 지자체 예산·축제·핵심사업 비교 대시보드</h1>
+  <p>경기 수원시 · 강원 태백시 · 경기 광명시 · 서울 성동구 · 전남 영암군 · 광주 동구 · 경북 예천군 — 2026년도 예산 기준. 공개된 뉴스보도·지자체 홈페이지·지방재정365와 문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표를 근거로 작성했으며, 원문 대조가 안 된 항목은 "확인불가/추정"으로 표기했습니다.</p>
+</header>
+
+<nav id="tabbar">
+  <button data-tab="overview" class="active">① 예산 총괄비교</button>
+  <button data-tab="promo">② 홍보비 투명성</button>
+  <button data-tab="festival">③ 축제·관광정보</button>
+  <button data-tab="projects">④ 핵심사업</button>
+  <button data-tab="pitch">⑤ 영업 인사이트</button>
+</nav>
+
+<main>
+
+<!-- ================= TAB 1: OVERVIEW ================= -->
+<section id="overview" class="active">
+  <h2 class="section-title">2026년도 예산 총괄 비교</h2>
+  <p class="lead">7개 지자체의 2026년도 예산 규모와 <b>체육 예산을 제외한</b> 문화·관광 순수 분야 예산, 그리고 전체 예산 대비 비중(%)을 비교합니다. 총예산 규모 차이가 크므로(3.5조원~3,038억원) 절대액과 비중을 함께 확인하세요.</p>
+
+  <div class="callout">⚠ 지자체마다 예산서 공개방식·분야 분류기준이 달라 원자료의 "문화관광" 항목 범위가 제각각입니다. 수원시(문화관광체육국)·성동구(문화·체육 분야)는 원자료에서 체육 예산이 합산돼 있어, 확인 가능한 체육 관련 세부항목(수원 체육진흥과 823억, 성동구 체육시설운영 229.8억)을 제외하고 문화·관광 순수 예산으로 재계산했습니다. 나머지 지자체는 원자료 자체가 체육을 포함하지 않는 "문화·관광" 분류로 추정됩니다.</div>
+
+  <div class="chartwrap"><h3>2026년도 총예산 규모 비교 (억원)</h3><div id="rankTotal"></div></div>
+  <div class="chartwrap"><h3>문화·관광 예산 비교 (체육 제외, 억원 · 괄호는 전체예산 대비 비중)</h3><div id="rankCulture"></div></div>
+
+  <h2 class="section-title" style="font-size:18px;margin-top:26px;">지자체별 예산 상세</h2>
+  <div class="grid budget-grid" id="budgetCards"></div>
+</section>
+
+<!-- ================= TAB 2: PROMO BUDGET ================= -->
+<section id="promo">
+  <h2 class="section-title">홍보비(공보·언론홍보) 예산 투명성 현황</h2>
+  <p class="lead">"홍보예산이 한정적이니 기사+광고 패키지를 제안"하는 영업 논리의 핵심 근거 자료입니다. 7곳 모두 공개 검색·지자체 홈페이지만으로는 <b>"홍보비" 단일 항목의 정확한 금액을 확인하지 못했습니다</b> — 이 자체가 중요한 영업 포인트입니다 (아래 ⑤ 영업 인사이트 참고).</p>
+
+  <div class="callout"><b>핵심 발견:</b> 7개 지자체 모두 세출예산서(사업설명서)가 PDF 또는 JS 렌더링 페이지로만 공개되어 있어, 시민이 "홍보비가 얼마인지" 직접 확인하기 매우 어려운 구조입니다. 각 지자체의 SNS·계도지·보도자료 운영은 확인되지만 예산액은 대부분 비공개 수준입니다.</div>
+
+  <div class="grid cols2" id="promoCards"></div>
+</section>
+
+<!-- ================= TAB 3: FESTIVAL ================= -->
+<section id="festival">
+  <h2 class="section-title">축제 및 관광 정보</h2>
+  <p class="lead">문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표를 7개 지자체와 매칭해 반영했습니다. 축제별 개최기간·예산(국비/지방비/기타)·방문객수·전담조직·담당부서 연락처까지 공식 제출 자료 기준입니다.</p>
+
+  <div class="callout">📋 <b>공식 조사 매칭 결과:</b> 7곳 중 6곳(수원·태백·광명·영암·광주 동구·예천)은 조사표에 축제가 등록돼 있어 공식 수치로 교체했습니다. <b>성동구는 이 조사에 제출 이력이 없어</b> 이전과 같이 언론보도 기반 추정 정보로 남겨두었습니다 — 정보공개청구 시 우선 확인 대상입니다.</div>
+
+  <div class="callout">🎯 <b>축제별 영업 우선순위 산정 기준:</b> 사내보고 PPT(2026.7.21, 제2차 지역회복력 진행경과) 4페이지의 "우선검토 지자체 선정 이유"를 기준으로, 각 지자체 축제를 ① <b>상업적 규모</b>(예산·방문객, 지자체 내 상대비교로 1~3순위 배지) ② <b>평가 스토리 연계성</b>(해당 지자체가 선정된 이유와 축제 주제가 직접 연결되는지, 🔗 배지)의 두 축으로 함께 표기했습니다. 1순위는 광고 패키지 협상 여지가 큰 축제, 🔗 배지는 예산 규모와 무관하게 지역회복력 평가 기사와 결합하기 좋은 "스토리형" 축제를 의미합니다.</div>
+
+  <div class="chartwrap"><h3>조사표 기준 축제 예산 합계 (억원, 성동구는 조사표 미제출로 제외)</h3><div id="rankFestivalBudget"></div></div>
+  <div class="chartwrap"><h3>조사표 기준 축제 방문객수 합계 (명)</h3><div id="rankFestivalVisitors"></div></div>
+
+  <h2 class="section-title" style="font-size:18px;margin-top:26px;">지자체 선택 — 클릭하면 해당 지자체 축제만 표시됩니다</h2>
+  <div class="muni-selector" id="muniSelector"></div>
+  <div id="festivalDetail"></div>
+</section>
+
+<!-- ================= TAB 4: PROJECTS ================= -->
+<section id="projects">
+  <h2 class="section-title">2026년 핵심사업 / 시정·군정 방향</h2>
+  <p class="lead">2026년 6월 지방선거로 다수 지자체에서 단체장이 교체·재선되었습니다. 취임 시점은 홍보 수요가 높아지는 시기로 영업 타이밍 참고자료입니다.</p>
+  <div class="grid cols2" id="projectCards"></div>
+</section>
+
+<!-- ================= TAB 5: PITCH ================= -->
+<section id="pitch">
+  <h2 class="section-title">영업 인사이트</h2>
+  <p class="lead">위 데이터를 종합한 지자체별 접근 우선순위와 제안 각도입니다.</p>
+
+  <div class="card" style="margin-bottom:18px;">
+    <h3>총예산 대비 문화관광 예산 비중 순위 (숫자가 클수록 축제·관광 예산 협상 여지가 큼)</h3>
+    <div id="rankBox" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="grid cols2" id="pitchCards"></div>
+
+  <div class="card" style="margin-top:18px;">
+    <h3>공통 결론</h3>
+    <ul class="plain">
+      <li><b>홍보비 비공개 = 협상 지렛대.</b> 7곳 모두 "홍보비" 단독 항목이 공개 예산서에서 특정되지 않습니다. 즉 지자체 스스로도 홍보 효과를 정량 관리하지 못하고 있을 가능성이 높고, "기사+광고 패키지"가 예산 대비 효과를 보여주는 대안으로 제안하기 좋습니다.</li>
+      <li><b>축제 예산은 삭감 압박을 받는 항목.</b> 예천군(활축제 8억→6억 삭감), 성동구(신임 구청장 교체) 등에서 확인되듯 축제·행사성 경비는 의회 심의에서 우선 삭감 대상이 되는 경우가 많습니다. "효율적인 홍보 채널"이라는 대안 제시가 설득력을 가질 수 있습니다.</li>
+      <li><b>단체장 교체 지역(태백시 제외 전체) 은 취임 초 홍보 수요가 급증하는 시기</b>이므로 2026년 하반기가 영업 적기입니다.</li>
+      <li><b>정확한 금액이 필요하면 정보공개청구가 가장 확실합니다.</b> 각 지자체 기획예산과/홍보(공보)담당관실에 "2026년도 홍보매체비·광고료·축제행사비 세부내역" 정보공개청구를 권장합니다 (조사 방법상 한계 참고).</li>
+    </ul>
+  </div>
+
+  <div class="callout" style="margin-top:18px;">
+    <b>조사 방법상 한계:</b> 대부분의 지자체 예산서·지방재정365(lofin.mois.go.kr)는 JavaScript로 렌더링되는 게시판·PDF 첨부 구조라 자동 조사로는 세출명세서 원문의 "홍보비" 세목까지 도달하지 못했습니다. 대시보드의 예산 총액·분야별 수치는 언론 보도자료·지자체 공지사항 기준이며, 최종 영업자료로 쓰기 전 ①지자체 홈페이지 예산서 PDF 원문 대조, ②지방재정365 세부 조회, ③정보공개청구 중 최소 1개 방법으로 재확인할 것을 권장합니다.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  데이터 출처는 각 카드 하단 "출처 보기"에서 확인할 수 있습니다. 본 대시보드는 2026년 7월 25일 기준 공개된 뉴스보도·지자체 홈페이지·지방재정365 자료를 취합한 내부 영업 참고자료이며, 법적 효력이 있는 공식 예산 문서가 아닙니다. 정확한 수치는 반드시 각 지자체 정보공개청구를 통해 재확인하시기 바랍니다.
+</footer>
+
+<script>
+const DATA = [
+  {
+    id:'suwon', name:'수원시', sido:'경기도', kind:'특례시', chief:'이재준 시장', chiefNote:'2026년 예산은 재선 체제(임기중)',
+    evalType:'종합부문', evalReason:'환경·경제·사회 전 영역이 고른 수준을 보이고, 자원순환과 지역경제 정책을 비교적 종합적으로 실행', runnerUp:null,
+    total2026: 35190, changePct:10.32, totalNote:'전년 31,899억 대비 +10.32%(+3,291억), 2025.12.19 시의회 의결',
+    culture2026: 684, cultureNote:'문화예술과 505억+관광과 179억 (체육진흥과 823억은 제외, 원자료는 문화관광체육국 전체 1,508억)',
+    promo:{status:'no', text:'단일 "홍보비" 총액 확인불가. 2026 추경에서 "수원 방문의 해" 홍보 870만원+홍보여비 695만원만 확인(소액 증액분).', note:'관광과 예산 179억원은 전년比 4억 증액에 그쳐 "홍보예산 부족" 지적이 지역 언론(인천일보)에서 이미 제기됨.'},
+    festivalSurvey:{official:true, count:6, budgetEok:49.63, visitors:1542062, note:'문체부 조사표 기준 6개 축제 합산. 대형 상설행사(화성문화제·미디어아트)가 예산·방문객을 견인.'},
+    festivals:[
+      {name:'제63회 수원화성문화제', tier:1, period:'10.4~10.11(8일)', desc:'전통역사 · 수원화성 일원 · 1964년 최초개최 · 매년', visitors:'709,154명 (외국인 21,274명)', budget:'24.43억원 (국비 6.98억+지방비 17.29억+기타 0.16억)', org:'수원시 관광과', contact:'관광과 031-5191-3068', storyFit:'"종합부문" 선정사유(환경·경제·사회 균형+지역경제)와 부합하는 대표 관광경제 축제 — 세계유산 브랜드+외국인 유치까지 겸비해 기사+광고 결합 최우선 대상'},
+      {name:'2026 수원화성 미디어아트', tier:1, period:'10.3~10.18(16일)', desc:'문화예술 · 수원화성 일원 · 2021년 최초개최 · 매년', visitors:'617,677명', budget:'12.0억원 (지방비 12.0억)', org:'(재)수원문화재단', contact:'관광과 031-5191-3084', storyFit:null},
+      {name:'2026 수원 국가유산 야행', tier:2, period:'8.14~8.16(3일)', desc:'전통역사 · 화홍문, 방화수류정 일원 · 2017년 최초개최 · 매년', visitors:'105,231명', budget:'4.2억원 (국비 1.68억+지방비 2.52억)', org:'(재)수원문화재단', contact:'문화예술과 031-5191-3085', storyFit:null},
+      {name:'2026 수원연극축제', tier:2, period:'5.16~5.17(2일)', desc:'문화예술 · 경기상상캠퍼스 · 1996년 최초개최 · 매년', visitors:'60,000명', budget:'5.2억원 (지방비 5.2억)', org:'수원시 문화예술과', contact:'문화예술과 031-5191-2391', storyFit:null},
+      {name:'2026 수원재즈페스티벌', tier:3, period:'9.19~9.20(2일)', desc:'문화예술 · 광교호수공원 일원 · 2014년 최초개최 · 매년', visitors:'20,000명', budget:'2.3억원 (지방비 2.3억)', org:'수원시 문화예술과', contact:'문화예술과 031-5191-2391', storyFit:null},
+      {name:'2026 만석거 새빛축제', tier:3, period:'4.3~4.12(10일)', desc:'문화예술 · 만석거 일원 · 2024년 최초개최 · 매년', visitors:'30,000명', budget:'1.5억원', org:'수원시 관광과', contact:'관광과 031-5191-3084', storyFit:null}
+    ],
+    projects:['2026~2027 수원 방문의 해(관광객 1,500만 목표, "Suwon For YOU")','첨단과학연구도시: 탑동이노베이션밸리·북수원테크노밸리, 수원경제자유구역(100만평) 지정 추진','글로벌 문화관광도시: "세계 3대 축제의 도시" 목표, K-컬처 산업화','AI스마트정책국 신설, 새빛톡톡 수원GPT, 무상교통·생리용품 등 생활비 절감'],
+    sources:['경인일보 kyeongin.com/article/1756664','서울경제 sedaily.com/article/14160569','인천일보(문화관광체육국 예산) v.daum.net/v/20260128201502096','이투데이 etoday.co.kr/news/view/2534353','오마이뉴스 ohmynews.com (수원 방문의 해)','경기신문 kgnews.co.kr/news/article.html?no=905080','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
+  },
+  {
+    id:'taebaek', name:'태백시', sido:'강원도', kind:'시', chief:'이상호 시장', chiefNote:'민선9기 재선',
+    evalType:'환경 · 탄소중립형', evalReason:'폐광지역의 산업전환과 주민참여형 재생에너지 수익공유를 결합한 사례의 대표성과 현장성이 높게 평가됨', runnerUp:'강원 춘천시(정량평가는 앞섰으나 사례 차별성을 고려해 태백시를 우선검토 지역으로 정리)',
+    total2026: 6007, changePct:19.99, totalNote:'전년 5,007억 대비 +19.99%(+1,000억), 역대 최대. 일반회계 4,941억+특별회계 1,066억',
+    culture2026: 389, cultureNote:'문화·관광 분야(보도자료 기준 분야별 세출)',
+    promo:{status:'no', text:'"홍보/공보" 세부 사업명·금액 확인불가.', note:'SNS기자단(4명), 관광 SNS 서포터즈(10명) 등 채널은 운영 중이나 예산 비공개. 유사규모 지자체 관행상 문화관광 예산(389억)의 0.1~0.3% 내외(6~18억원)로 추정(추정치, 확정 아님).'},
+    festivalSurvey:{official:true, count:4, budgetEok:26.89, visitors:756016, note:'문체부 조사표 기준 4개 축제 합산. 눈축제가 예산·방문객의 절반 이상을 차지.'},
+    festivals:[
+      {name:'제33회 태백산 눈축제', tier:1, period:'1.31~2.8(9일)', desc:'자연생태 · 태백산 국립공원 당골광장 · 1994년 최초개최 · 매년', visitors:'526,304명', budget:'14.27억원 (지방비 13.77억+기타 0.5억)', org:'재단법인 태백시문화재단', contact:'문화관광과 033-550-2349', storyFit:null},
+      {name:'제11회 한강,낙동강발원지 축제', tier:2, period:'7.25~8.2(9일)', desc:'자연생태 · 황지연못, 검룡소 일원 · 2016년 최초개최 · 매년', visitors:'194,212명', budget:'9.32억원 (지방비 9.32억)', org:'재단법인 태백시문화재단', contact:'문화관광과 033-550-2349', storyFit:null},
+      {name:'태백 천상의 산나물 축제', tier:3, period:'4.24~4.26(3일)', desc:'지역특산물 · 장성 탄탄마당 · 2018년 최초개최 · 매년', visitors:'29,500명', budget:'2.55억원 (지방비 2.5억+기타 0.05억)', org:'태백시', contact:'농업과 033-550-2383', storyFit:null},
+      {name:'제3회 탄광문화고기축제', tier:3, period:'8.7~8.8(2일)', desc:'지역특산물 · 철암 쇠바우골 탄광문화 장터 · 2024년 최초개최 · 매년', visitors:'6,000명', budget:'0.75억원 (지방비 0.75억)', org:'전국한우협회 강원특별자치도지회 태백시지부', contact:'축산과 033-550-7150', storyFit:'"폐광지역 산업전환"(평가 선정사유)과 주제적으로 가장 직접 연결되는 축제 — 예산·방문객 규모는 작지만 "탄광→관광" 스토리텔링 기사에 결합하기 좋음'}
+    ],
+    projects:['폐광지역 대전환 사업(6,475억원, 예비타당성 면제)','청정메탄올 사업(3,540억원, 예타 통과)','산림목재클러스터 조성(77억, 착공)','출산~대학졸업 1인당 1.3억원 지원 등 복지공약','태백사랑상품권 44억, 하장성 관광경관 개선 20억'],
+    sources:['일간투데이 dtoday.co.kr/news/articleView.html?idxno=741399','신아일보 shinailbo.co.kr/news/articleView.html?idxno=2157527','태백시청 정보공개 taebaek.go.kr/www/contents.do?key=1953','뉴스핌(이상호 시장 인터뷰) newspim.com/news/view/20260603000543','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
+  },
+  {
+    id:'gwangmyeong', name:'광명시', sido:'경기도', kind:'시', chief:'박승원 시장', chiefNote:'2026 시정연설 기준',
+    evalType:'환경 · 자원순환형', evalReason:'대형생활폐기물의 처리 경로 개선과 재활용 성과, 시민사회와 행정 간 자원순환 거버넌스가 함께 작동한다는 것을 높이 평가함', runnerUp:'광주 동구(다회용기·수리수선·재활용품 포인트 보상 등 생활권 단위 자원순환 플랫폼 운영으로 차순위 검토)',
+    total2026: 13471, changePct:18.8, totalNote:'전년 11,343억 대비 +18.8%, 일반회계 사상 최초 1조원 돌파(2025.12.19 의결)',
+    culture2026: null, cultureNote:'2026년 문화관광 분야 총액 확인불가 (2020년 참고자료: 세출대비 4.41%, 321.59억 — 최신자료 아님)',
+    promo:{status:'no', text:'"홍보기획관" 부서(온라인소통팀 등) 존재, SNS·시민홍보기자단 운영 확인되나 2026년 세부 예산 확인불가.', note:'2022년 시의회 회의록에 "홍보담당관 소관 예산" 삭감 사례 존재 — 별도 항목으로 편성되는 관행 방증. 정부광고통합지원시스템(GOAD)에서 광명시 집행내역 확인 가능하나 자동조회 실패, 직접 조회 필요.'},
+    festivalSurvey:{official:true, count:5, budgetEok:11.22, visitors:161493, note:'문체부 조사표 기준 5개 축제 합산 — 7개 지자체 중 축제 예산 규모가 가장 작음(광명동굴 빛축제도 도시공사 주관으로 2.9억에 불과). 축제 자체는 "자원순환형" 선정사유와 직접 연관성이 낮아 별도 스토리텔링 소재 결합이 필요.'},
+    festivals:[
+      {name:'페스티벌 광명', tier:1, period:'10.3~10.4(2일)', desc:'문화예술 · 철산 상업지구 일대 · 2022년 최초개최 · 매년', visitors:'51,260명', budget:'5.0억원 (지방비 5.0억)', org:'광명시 문화관광과', contact:'문화관광과 02-2680-2787', storyFit:null},
+      {name:'2026년 제4회 광명동굴 빛 축제', tier:1, period:'10.2~10.3(2일)', desc:'문화예술 · 광명동굴 일대 · 2023년 최초개최 · 매년', visitors:'53,936명', budget:'2.9억원 (지방비 2.9억)', org:'광명도시공사', contact:'문화관광과 02-2680-6059', storyFit:null},
+      {name:'제23회 광명시평생학습축제', tier:2, period:'10.17~10.18(2일)', desc:'주민화합 · 평생학습원 일대 · 2002년 최초개최 · 매년', visitors:'32,000명', budget:'1.27억원 (지방비 1.27억)', org:'광명시 평생학습원', contact:'평생학습원 02-2680-6200', storyFit:null},
+      {name:'광명마당극축제', tier:3, period:'9.11~9.13(3일)', desc:'문화예술 · 광명시민운동장 일대 · 2024년 최초개최 · 매년', visitors:'10,388명', budget:'1.7억원 (지방비 1.7억)', org:'광명문화재단', contact:'문화관광과 02-2680-6213', storyFit:null},
+      {name:'광명 봄꽃축제', tier:3, period:'4.10~4.11(2일)', desc:'자연생태 · 한내천 및 소하 상업지구 일대 · 2025년 최초개최 · 매년', visitors:'13,909명', budget:'0.35억원 (지방비 0.35억)', org:'광명문화재단', contact:'문화관광과 02-2680-6213', storyFit:null}
+    ],
+    projects:['광명시흥 테크노밸리 도시첨단산업단지(2026 분양개시, 6대 신성장산업)','K-아레나 유치(타당성조사·기본계획)','광명시흥 3기 신도시(385만평)','광명사랑화폐 136억(가정의달 캐시백 신설)','생활SOC 19개 시설 개관, 10개 시설 착공'],
+    sources:['전국매일신문 jeonmae.co.kr/news/articleView.html?idxno=1202133','머니투데이 mt.co.kr/policy/2025/11/13/2025111310521417905','G밸리타임스 gvalleytimes.com/news/articleView.html?idxno=3086','광명시 2026 시정연설 gm.go.kr/pd/psw/PDPSW_12000/PDPSW_12000_2026.jsp','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
+  },
+  {
+    id:'seongdong', name:'성동구', sido:'서울특별시', kind:'자치구', chief:'유보화 구청장', chiefNote:'2026.7.1 취임(민선9기, 前 정원오 구청장)',
+    evalType:'경제 · 혁신경제형', evalReason:'성수동의 산업집적과 소셜벤처 생태계, 젠트리피케이션에 대응한 상생관리 정책이 연결돼 혁신의 성과와 지역의 지속가능성을 함께 고려', runnerUp:null,
+    total2026: 7642, changePct:5.89, totalNote:'전년 7,217억 대비 +5.89%(+425억), 前 정원오 구청장 편성분',
+    culture2026: 160.5, cultureNote:'문화·체육 전체 390.3억 중 체육시설운영 229.8억을 제외한 문화·관광 추정치(대표행사 6억 포함, 나머지 세부항목 미공개)',
+    promo:{status:'no', text:'2026년 홍보비 확정치 확인불가.', note:'과거자료(2019~2022) 참고: 계도지 예산 약 4.6~5억원/년, SNS콘텐츠 제작+카카오톡채널 발송용역 3,750~3,850만원/년, 신문스크랩(아이서퍼) 약 1,900만원/년. 서울 25개구 계도지 총액 연 113억원 규모(2020)로 매년 증가 추세 — 성동구도 유사 추정.'},
+    festivalSurvey:{official:false, count:null, budgetEok:null, visitors:null, note:'⚠ 문체부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표에 성동구 제출 축제가 없음(7개 지자체 중 유일). 아래 정보는 언론보도 기반 추정치이며 공식 조사 데이터가 아님. 예산 미확인으로 정량적 우선순위 산정이 불가해 아래는 평가 선정사유와의 스토리 연계성만으로 정렬했습니다.'},
+    festivals:[
+      {name:'크리에이티브X성수', tier:1, period:'9월(2025: 9.15~21)', desc:'성수동 일대(에스팩토리·헤이그라운드 등), 서울숲재즈페스티벌·뮤직성수 통합', visitors:'확인불가', budget:'대표행사 4종 합산 6억원 중 일부', storyFit:'"혁신경제형" 선정사유(성수동 산업집적·소셜벤처 생태계)를 축제로 구현한 사실상 유일한 콘텐츠 — 예산 미확인이지만 스토리 연계성 최고, 정보공개청구 최우선 대상'},
+      {name:'2026 서울국제정원박람회', tier:2, period:'5.1~10.27(180일)', desc:'서울숲·성수 일대 167개 정원, 서울시 주관 대형행사', visitors:'역대 최대 규모(수치 미공개)', budget:'서울시 주관, 성동구 분담분 확인불가', storyFit:null},
+      {name:'서울숲 재즈 페스티벌', tier:2, period:'9월', desc:'서울숲 공원 내 재즈 공연', visitors:'확인불가', budget:'상동', storyFit:null},
+      {name:'응봉산 개나리축제', tier:3, period:'3.27~3.28', desc:'응봉산 팔각정, 봄꽃축제', visitors:'확인불가', budget:'확인불가', storyFit:null}
+    ],
+    projects:['(신임) 재개발·재건축 신속관리추진단 신설(취임 1호 결재)','동북선 경전철 3호선 금호역 연장','삼표레미콘 부지·서울숲 일대 문화산업 혁신거점 조성','한전부지·마장동 축산물시장·용답동 자동차시장 현대화','AI 미래교육벨트, 성수동 수제화 특화산업 29억(전용펀드 50억 조성)'],
+    sources:['헤럴드경제 biz.heraldcorp.com/article/10638800','시정일보 sijung.co.kr/news/articleView.html?idxno=421378','헤럴드경제(취임) biz.heraldcorp.com/article/10794456','헤럴드경제(인수위) biz.heraldcorp.com/article/10791906','미디어오늘(계도지 예산) mediatoday.co.kr/news/articleView.html?idxno=305507']
+  },
+  {
+    id:'yeongam', name:'영암군', sido:'전라남도', kind:'군', chief:'우승희 군수', chiefNote:'민선8기, "그린웨이브 영암"',
+    evalType:'경제 · 지역순환경제형', evalReason:'지역화폐·공공조달·지역순환경제기금과 지역 내 고용·기업 협력 정책을 조례와 제도로 연결한 점이 평가됨. 단, 대불산단 반복적 중대재해 이슈', runnerUp:'인천 연수구(지역화폐·기업 연계 사례를 차순위 검토, 광역시·기업 역할이 큰 만큼 구 차원 고유 성과 구분 필요)',
+    total2026: 7191, changePct:1.08, totalNote:'2026년도안(+1.08%, 미확정 "안" 단계), 일반회계 6,532억+특별회계 659억',
+    culture2026: 445, cultureNote:'문화 및 관광 분야, 세출 비중 6.2%',
+    promo:{status:'no', text:'"홍보/공보" 단일 항목 금액 확인불가.', note:'공식 SNS 구독자 1.6만(2022)→11.4만(2026.6) 급증, 외국인 대상 홍보영상·숏폼 제작 중이나 예산 비공개. 유사규모 군단위 관행상 5~15억원 내외로 추정(확정 아님).'},
+    festivalSurvey:{official:true, count:4, budgetEok:19.1, visitors:249222, note:'문체부 조사표 기준 4개 축제 중 2개(영암무화과축제·월출산국화축제)는 예산 미확정. 왕인문화축제가 예산·방문객 모두 최대. 단, 대불산단 중대재해 이슈가 진행형이라 접촉 전 리스크 확인 필요(영업 인사이트 탭 참고).'},
+    festivals:[
+      {name:'2026 영암왕인문화축제', tier:1, period:'4.4~4.12(9일)', desc:'문화예술 · 영암왕인박사 유적지 일원 · 1997년 최초개최 · 매년', visitors:'163,706명', budget:'17.6억원 (지방비 17.6억)', org:'영암문화관광재단', contact:'관광과 061-470-2259', storyFit:'원플러스원 관광 인센티브가 "지역순환경제형" 선정사유(지역화폐·지역 내 소비 순환)와 부분적으로 연결 — 지역화폐 연계 프로모션 각도로 기사화 가능'},
+      {name:'월출산 국화축제', tier:2, period:'10.30~11.15(17일)', desc:'자연생태 · 월출산기찬랜드 · 2009년 최초개최 · 매년', visitors:'83,516명', budget:'미확정', org:'영암군', contact:'관광과 061-470-2259', storyFit:null},
+      {name:'마한문화축제', tier:3, period:'10.16~10.17(2일)', desc:'전통역사 · 마한 문화 역사공원 · 2015년 최초개최 · 매년', visitors:'2,000명', budget:'1.5억원 (지방비 1.5억)', org:'영암문화관광재단', contact:'문화예술과 061-470-2294', storyFit:null},
+      {name:'영암무화과축제', tier:3, period:'미정(9월)', desc:'지역특산물 · 삼호읍 일원 · 1997년 최초개최 · 매년', visitors:'미집계', budget:'미확정', org:'영암군', contact:'농업정책과 061-470-2384', storyFit:null}
+    ],
+    festivalBudgetDetail:['왕인문화축제+원플러스원 25억(관광과 사업비 기준, 조사표 축제예산 17.6억과 별도 인센티브 포함)','트로트아카데미 조성 96억','숲속 웰니스 체험시설 17억','마라톤대회 등 20여개 대회 17억','국립 마한역사문화센터 건립 13억','영암 스테이션F 조성 8억','체육인 숙박시설 8억','씨름훈련장 건립 6억','문화재생사업(구 대동공장) 6억','남도음식거리 조성 4억','월출산 아트케이션 라운지 2억','문화예술회관 건립기획 2억'],
+    projects:['그린웨이브 영암: 순환경제·ESC(환경·스포츠·문화)관광거점·농산업디지털전환','국비반영 5대 핵심(1,333억): 안전체험교육장, 어선건조지원센터, 국제바둑연수원, 폐기물처리시설, 도갑사 노후설비','2027~2028 영암 방문의 해 선포 추진'],
+    sources:['매일일보 m-i.kr/news/articleView.html?idxno=1305400','무등뉴스 mdns.co.kr/news/articleView.html?idxno=28722','시대일보(SNS 홍보) sidaeilbo.co.kr/1247877','아시아에이 asiaa.co.kr/news/articleView.html?idxno=237003','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
+  },
+  {
+    id:'donggu', name:'광주 동구', sido:'광주광역시', kind:'자치구', chief:'임택 구청장', chiefNote:'2026.7.1 취임(3선, 민선9기)',
+    evalType:'사회 · 돌봄강화형', evalReason:'원도심의 고령자와 취약계층을 대상으로 생활권 기반 통합돌봄을 실행한 점이 평가됨. 다만 광역 단위 정책과 구분해 확인 필요', runnerUp:'서울 은평구(자치구 단위 양육·돌봄 인프라와 생활밀착형 사업을 차순위 사례로 검토)', evalNote:'광주 동구는 "자원순환형"(광명시 선정) 카테고리에서도 차순위 후보로 함께 거론됨(다회용기·수리수선·재활용품 포인트 보상 등 생활권 자원순환 플랫폼)',
+    total2026: 3038, changePct:null, totalNote:'검색엔진 요약 기준(원문 미대조), 일반회계 2,978억+특별회계 61억',
+    culture2026: null, cultureNote:'분야별 총액 확인불가. 확인된 단일사업: 아시아문화예술 활성화 거점 프로그램 4억(시비 2.5억+구비 1.5억)',
+    promo:{status:'no', text:'"홍보미디어실" 부서 운영, SNS서포터즈 "WITH 동구"(10기) 존재하나 예산 확인불가.', note:'동구문화관광재단 관광마케팅팀도 사업명만 공개, 예산 비공개.'},
+    festivalSurvey:{official:true, count:6, budgetEok:48.6, visitors:1184492, note:'문체부 조사표 기준 6개 축제 합산, 방문객수 전국 조사대상 지자체 중 상위권. 단, 충장축제·버스킹월드컵은 같은 기간·동일 통신데이터 추정치를 공유해 방문객 합산 시 중복 가능성 있음. 축제 자체는 문화관광 성격이 강해 "돌봄강화형" 선정사유와는 결이 달라, 축제 취재보다 원도심 돌봄사업 취재를 병행하는 편이 스토리상 유리.'},
+    festivals:[
+      {name:'제23회 광주 추억의 충장축제', tier:1, period:'10.7~10.11(5일)', desc:'문화예술 · 금남로·충장로·5·18민주광장 등 동구 일원 · 2004년 최초개최 · 매년', visitors:'454,215명 (외국인 1,138명)', budget:'17.5억원 (지방비 17.5억)', org:'광주동구문화관광재단', contact:'지속가능관광과 062-608-4672', storyFit:null},
+      {name:'라온페스타', tier:2, period:'4.4~11.7(7일)', desc:'문화예술 · 전일빌딩245~금남로공원, 충장로1~5가 일원 · 2022년 최초개최 · 매년', visitors:'23,024명', budget:'20.72억원 (국비 10.36억+지방비 10.36억)', org:'광주충장상권상권활성화추진단', contact:'일자리경제과 062-608-2712', storyFit:null},
+      {name:'제5회 광주 버스킹 월드컵', tier:2, period:'10.7~10.11(5일)', desc:'문화예술 · 5·18민주광장, ACC 등 동구일원 · 2022년 최초개최 · 매년', visitors:'454,215명 (외국인 1,138명, 충장축제와 방문객 수치 중복 가능)', budget:'2.0억원 (지방비 2.0억)', org:'광주동구문화관광재단', contact:'축제사업팀 062-228-9811', storyFit:'충장축제와 같은 기간·장소에서 열려 두 축제를 묶은 "충장 페스티벌 위크" 패키지 제안이 가능'},
+      {name:"2026년 금남로 차 없는 거리 '걷자잉'", tier:2, period:'4.4~11.7(7일)', desc:'주민화합 · 전일빌딩245~금남로공원 일대 · 2025년 최초개최 · 일회성(월1회)', visitors:'192,990명', budget:'2.55억원 (지방비 2.55억)', org:'동구청 보행교통정책과', contact:'보행교통정책과 062-608-2609', storyFit:null},
+      {name:'국가유산 야행', tier:3, period:'4.24~4.25(2일)', desc:'전통역사 · 5·18민주광장 일원 · 2017년 최초개최 · 매년', visitors:'30,048명', budget:'3.65억원 (국비 1.46억+지방비 0.66억+기타 1.53억)', org:'동구청 문화예술체육과', contact:'문화예술체육과 062-608-2403', storyFit:null},
+      {name:'제4회 동구 무등산 인문축제', tier:3, period:'6.13~6.14(2일)', desc:'문화예술 · 무등산증심사지구 일원 · 2023년 최초개최 · 매년', visitors:'30,000명', budget:'2.18억원 (지방비 2.18억)', org:'동구청 인문도시정책과', contact:'인문도시정책과 062-608-2173', storyFit:null}
+    ],
+    projects:['(신임) 6대분야 60개 공약: 생활안전도시·미래산업경제도시·문화관광도시·평생돌봄도시·친환경생태도시·인문도시','국립현대미술관 광주관 유치, 충장로 관광벨트 조성','동명동-충장로 MZ 문화특구, 동명동 커피축제 전국화','AI밸리 조성, 동구랑페이(지역화폐) 확대'],
+    sources:['광주 동구 재정현황 app.donggu.kr/menu.es?mid=a10410010100','현장뉴스(임택 구청장 3선) fieldnews.co.kr/news/articleView.html?idxno=227309','글로벌경제신문 getnews.co.kr/news/articleView.html?idxno=872588','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
+  },
+  {
+    id:'yecheon', name:'예천군', sido:'경상북도', kind:'군', chief:'안병윤 군수', chiefNote:'2026.7.1 취임(민선9기, 前 김학동 군수 정책 계승 표명)',
+    evalType:'사회 · 생활안정형', evalReason:'신도시 형성 과정에서 부족했던 출산·돌봄·이동 인프라를 공공산후조리원과 공영 e자전거 등을 통해 보완한 점이 평가됨', runnerUp:null,
+    total2026: 7075, changePct:1.8, totalNote:'2026 당초(+1.8%), 일반회계 6,427억+특별회계 647억. 2026 제1회 추경 후 7,727억(+9.22%)',
+    culture2026: 492, cultureNote:'문화·관광 분야(당초예산 기준, 7.7%)',
+    promo:{status:'no', text:'"홍보비/공보비" 단일항목 확인불가.', note:'"예천 홍보영상·숏폼 공모전" 등 콘텐츠 사업 확인되나 예산 비공개. 군의회 심의 시 인구정책 안내책자·홍보물 제작비 전액 삭감 사례 있음. 유사규모 군단위 관행상 3~10억원 내외 추정(확정 아님).'},
+    festivalSurvey:{official:true, count:9, budgetEok:16.5, visitors:529371, note:'문체부 조사표 기준 9개 축제로 7개 지자체 중 축제 건수는 최다지만 건당 예산은 소규모. 활축제·농산물축제(같은 기간·장소, 방문객수 공유)가 예산 비중 가장 큼.'},
+    festivals:[
+      {name:'활축제', tier:1, period:'10.30~11.1(3일)', desc:'문화예술 · 한천체육공원 일원 · 2014년 최초개최 · 매년', visitors:'178,287명', budget:'6.0억원 (국비 2.0억+지방비 4.0억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:'군의회 심의에서 예산이 직접 삭감된(8억→6억) 사례 — "삭감된 예산을 보완하는 홍보 파트너"로 제안하기 가장 설득력 있는 축제'},
+      {name:'농산물축제', tier:1, period:'10.30~11.1(3일)', desc:'지역특산물 · 한천체육공원 일원 · 1998년 최초개최 · 매년', visitors:'178,287명 (활축제와 동시 개최, 방문객수 공유)', budget:'3.0억원 (지방비 3.0억)', org:'예천농산물축제추진위원회', contact:'농정과 054-650-6271', storyFit:'활축제와 동시개최 — 두 축제 묶음 패키지 제안 가능'},
+      {name:'삼강나루주막축제', tier:2, period:'9.25~9.27(3일)', desc:'문화예술 · 삼강문화단지 일원 · 2018년 최초개최 · 매년', visitors:'54,678명', budget:'2.1억원 (지방비 2.1억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:null},
+      {name:'회룡포 봄꽃축제', tier:2, period:'4.25~4.26(2일)', desc:'자연생태 · 회룡포 일원 · 2023년 최초개최 · 매년', visitors:'80,000명', budget:'0.5억원 (지방비 0.5억)', org:'예천군 문화관광과', contact:'문화관광과 054-650-6391', storyFit:'예산 0.5억원 대비 방문객 8만명으로 7개 지자체 축제 중 예산 대비 방문객 효율이 가장 높음 — "가성비" 소구 포인트'},
+      {name:'용궁순대축제', tier:2, period:'4.25~4.26(2일)', desc:'지역특산물 · 용궁면 전통시장 일원 · 2012년 최초개최 · 매년', visitors:'15,000명', budget:'2.0억원 (지방비 2.0억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:null},
+      {name:'여름방학 곤충페스티벌', tier:3, period:'8.14~8.17(4일)', desc:'자연생태 · 곤충생태원 일원 · 2007년 최초개최 · 매년', visitors:'6,393명', budget:'1.5억원 (지방비 1.5억)', org:'예천군', contact:'곤충연구소 054-650-6467', storyFit:null},
+      {name:'금당야행', tier:3, period:'5.8~5.9(2일)', desc:'주민화합 · 금당실마을 일원 · 2019년 최초개최 · 매년', visitors:'11,765명', budget:'0.6억원 (국비 0.18억+지방비 0.42억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:null},
+      {name:'어린이날 행사', tier:3, period:'5.3~5.5(3일)', desc:'주민화합 · 곤충생태원 일원 · 2007년 최초개최 · 매년', visitors:'4,961명', budget:'0.5억원 (지방비 0.5억)', org:'예천군', contact:'곤충연구소 054-650-6467', storyFit:'"생활안정형" 선정사유(출산·돌봄 인프라 보완)와 가장 직접 연결되는 축제 — 가족·육아 콘텐츠 소구에 적합'},
+      {name:'예천치맥페스티벌', tier:3, period:'7.18~7.25(8일)', desc:'주민화합 · 경북도청 신도시 일원 · 2026년 최초개최 · 최초개최', visitors:'최초 개최', budget:'0.3억원 (지방비 0.3억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:'2026년 신규 축제 — 신도시(생활안정형 무대) 첫 개최라 초기부터 홍보 파트너로 결합할 여지가 큼'}
+    ],
+    festivalBudgetDetail:['삼강문화단지 관광자원화 40억','예천박물관 수장고 신축 28억','도민체전 개최·시설개보수 30억','회룡포 정원마을 조성 13억','경북도민 생활체육대축전 12억','양궁훈련센터 건립 15억','예천사랑상품권 발행비 2.15억(추경)'],
+    projects:['성장하는 행복도시 예천: 성장·행복·명품교육·청년희망·활력 5대분야','도청신도시 KT클라우드 데이터센터·지식산업센터 연계 산단','지역특화 임대형 스마트팜(100억), 곤충양잠산업 거점단지(72억)','통합돌봄 클러스터(40억), 공공산후조리원(15억)','경북도민체전 공동개최, 남산공원 미디어아트, 개심사지 오층석탑(국보) 역사관광 브랜드화'],
+    sources:['경북일보 kyongbuk.co.kr/news/articleView.html?idxno=4057628','경북일보(확정·삭감) kyongbuk.co.kr/news/articleView.html?idxno=4059990','예천연합뉴스 y-cnews.com/news/articleView.html?idxno=23945','매일신문(취임) imaeil.com/page/view/2026070113374143836','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
+  }
+];
+
+// ---------- render helpers ----------
+const fmt = n => n===null||n===undefined ? '확인불가' : n.toLocaleString('ko-KR')+'억원';
+const pct = (a,b) => (a===null||b===null||!b) ? '-' : (a/b*100).toFixed(1)+'%';
+
+function renderOverviewTable(){
+  // 예산 총괄비교를 표 대신 인포그래픽 카드로 표시
+  const cultureValues = DATA.map(d=>d.culture2026).filter(v=>v!==null);
+  const maxCulturePct = Math.max(...DATA.filter(d=>d.culture2026!==null).map(d=>d.culture2026/d.total2026*100));
+
+  document.getElementById('budgetCards').innerHTML = DATA.map(d=>{
+    const changeHtml = d.changePct===null || d.changePct===undefined
+      ? `<span class="bc-change na">전년比 확인불가</span>`
+      : `<span class="bc-change up">▲ ${d.changePct}%</span>`;
+
+    const cultureHtml = d.culture2026===null
+      ? `<div class="budget-culture"><div class="bc-label">문화·관광 예산(체육 제외)</div><div class="bc-culture-row"><div class="bc-culture-value" style="color:var(--sub);">확인불가</div></div><div class="bc-note">${d.cultureNote}</div></div>`
+      : (()=>{
+          const ratio = d.culture2026/d.total2026*100;
+          const barPct = Math.min((ratio/maxCulturePct*100), 100);
+          return `<div class="budget-culture">
+            <div class="bc-label">문화·관광 예산(체육 제외) · 전체예산 대비 비중</div>
+            <div class="bc-culture-row">
+              <div class="bc-culture-value">${fmt(d.culture2026)}</div>
+              <div class="bc-culture-track"><div class="bc-culture-fill" style="width:${barPct.toFixed(1)}%;"></div></div>
+              <div class="bc-culture-pct">${ratio.toFixed(1)}%</div>
+            </div>
+            <div class="bc-note">${d.cultureNote}</div>
+          </div>`;
+        })();
+
+    return `
+    <div class="budget-card">
+      <div class="bc-top">
+        <div>
+          <div class="bc-name">${d.name}</div>
+          <div class="bc-meta">${d.sido} · ${d.chief}</div>
+        </div>
+        <span class="bc-kind">${d.kind}</span>
+      </div>
+      <div class="budget-stat-main">
+        <div class="bc-label">2026년도 총예산</div>
+        <div class="bc-value">${fmt(d.total2026)}${changeHtml}</div>
+        <div class="bc-note">${d.totalNote}</div>
+      </div>
+      ${cultureHtml}
+    </div>`;
+  }).join('');
+}
+
+// 순수 CSS/JS 막대그래프 — 외부 CDN(Chart.js) 의존성 제거로 오프라인/네트워크 제한 환경에서도 항상 렌더링됨
+function renderBarList(containerId, items, color){
+  const nums = items.map(i=>i.value).filter(v=>typeof v==='number' && isFinite(v));
+  const max = nums.length ? Math.max(...nums) : 1;
+  document.getElementById(containerId).innerHTML = items.map(it=>{
+    const v = typeof it.value === 'number' ? it.value : 0;
+    const widthPct = max>0 ? Math.max((v/max*100),0) : 0;
+    return `<div class="barchart-row">
+      <div class="barchart-label">${it.label}</div>
+      <div class="barchart-track"><div class="barchart-fill" style="width:${widthPct.toFixed(1)}%;background:${color};"></div></div>
+      <div class="barchart-value">${it.valueLabel}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderCharts(){
+  const sortedTotal = [...DATA].sort((a,b)=>b.total2026-a.total2026);
+  renderBarList('rankTotal', sortedTotal.map(d=>({label:d.name, value:d.total2026, valueLabel: d.total2026.toLocaleString('ko-KR')+'억원'})), '#c0392b');
+
+  const sortedCulture = [...DATA].filter(d=>d.culture2026!==null).sort((a,b)=>b.culture2026-a.culture2026);
+  renderBarList('rankCulture', sortedCulture.map(d=>({label:d.name, value:d.culture2026, valueLabel: d.culture2026.toLocaleString('ko-KR')+'억원 ('+pct(d.culture2026,d.total2026)+')'})), '#1f6f5c');
+}
+
+function renderPromoCards(){
+  document.getElementById('promoCards').innerHTML = DATA.map(d=>`
+    <div class="card">
+      <h3>${d.name} <span class="tag no" style="margin-left:6px;">홍보비 확인불가</span></h3>
+      <div class="muni-meta">${d.sido} · ${d.chief}</div>
+      <div style="font-size:13px;">${d.promo.text}</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:8px;">${d.promo.note}</div>
+      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
+      <div class="src-box">${d.sources.map(s=>`· ${s}`).join('<br>')}</div>
+    </div>`).join('');
+}
+
+let currentMuniId = DATA[0].id;
+
+function selectMuni(id){
+  currentMuniId = id;
+  renderMuniSelector();
+  renderFestivalDetail();
+}
+
+function renderMuniSelector(){
+  document.getElementById('muniSelector').innerHTML = DATA.map(d=>{
+    const fs = d.festivalSurvey || {};
+    const sub = fs.official ? `${d.evalType} · ${fs.count}건 · ${fs.budgetEok}억원` : `${d.evalType} · 공식자료 없음`;
+    return `<button type="button" class="muni-chip ${d.id===currentMuniId?'active':''} ${fs.official?'':'no-data'}" onclick="selectMuni('${d.id}')">
+      ${d.name}<span class="chip-sub">${sub}</span>
+    </button>`;
+  }).join('');
+}
+
+const TIER_LABEL = {1:'🥇 1순위 · 최우선 검토', 2:'🥈 2순위 · 우선검토', 3:'🥉 참고 · 보조 카드'};
+
+function renderFestivalDetail(){
+  const d = DATA.find(x=>x.id===currentMuniId);
+  const fs = d.festivalSurvey || {};
+  const badge = fs.official
+    ? `<span class="tag ok">공식조사 ${fs.count}건 · 합산 ${fs.budgetEok}억원 · 방문객 ${fs.visitors.toLocaleString('ko-KR')}명</span>`
+    : `<span class="tag no">공식조사 미제출 — 언론보도 기반 추정</span>`;
+
+  const evalBox = `
+    <div class="eval-box">
+      <span class="eval-tag">${d.evalType}</span>한겨레 지역회복력 평가 우선검토 후보 선정 이유: ${d.evalReason}
+      ${d.runnerUp ? `<span class="eval-runnerup">차순위 지자체: ${d.runnerUp}</span>` : ''}
+      ${d.evalNote ? `<span class="eval-runnerup">${d.evalNote}</span>` : ''}
+    </div>`;
+
+  const sortedFestivals = [...d.festivals].sort((a,b)=>(a.tier||2)-(b.tier||2));
+
+  const cards = sortedFestivals.map(f=>{
+    const tierClass = f.tier===1 ? 't1' : f.tier===3 ? 't3' : 't2';
+    return `
+    <div class="fest-card">
+      <div class="tier-badge ${tierClass}">${TIER_LABEL[f.tier||2]}</div>
+      <div class="fname">${f.name}</div>
+      <div class="fdesc">${f.desc}</div>
+      <div class="fest-stats">
+        <div class="stat"><div class="stat-label">📅 개최시기</div><div class="stat-value">${f.period}</div></div>
+        <div class="stat"><div class="stat-label">💰 예산</div><div class="stat-value">${f.budget}</div></div>
+        <div class="stat"><div class="stat-label">👥 방문객</div><div class="stat-value">${f.visitors}</div></div>
+      </div>
+      ${f.contact ? `<div class="fest-contact">담당: <b>${f.org||''}</b> · ${f.contact}</div>` : ''}
+      ${f.storyFit ? `<div class="story-note">🔗 <b>평가 스토리 연계:</b> ${f.storyFit}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('festivalDetail').innerHTML = `
+    <div class="fest-detail-head">
+      <h3>${d.name} 축제 현황 ${badge}</h3>
+      <div class="muni-meta">${d.sido} · 문화관광 예산 ${fmt(d.culture2026)}${fs.note ? ' · '+fs.note : ''}</div>
+    </div>
+    ${evalBox}
+    <div class="fest-grid">${cards}</div>
+    ${d.festivalBudgetDetail ? `<div class="card" style="margin-top:20px;"><h3>기타 관광인프라·행사 예산 항목(축제 외)</h3><ul class="plain">${d.festivalBudgetDetail.map(x=>`<li>${x}</li>`).join('')}</ul></div>` : ''}
+    <div class="card" style="margin-top:20px;">
+      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
+      <div class="src-box">${d.sources.map(s=>`· ${s}`).join('<br>')}</div>
+    </div>
+  `;
+}
+
+function renderFestivalChart(){
+  const withData = DATA.filter(d=>d.festivalSurvey && d.festivalSurvey.official)
+    .sort((a,b)=>b.festivalSurvey.budgetEok - a.festivalSurvey.budgetEok);
+  renderBarList('rankFestivalBudget', withData.map(d=>({label:d.name, value:d.festivalSurvey.budgetEok, valueLabel:d.festivalSurvey.budgetEok.toLocaleString('ko-KR')+'억원 ('+d.festivalSurvey.count+'건)'})), '#c0392b');
+
+  const withVisitors = [...withData].sort((a,b)=>b.festivalSurvey.visitors - a.festivalSurvey.visitors);
+  renderBarList('rankFestivalVisitors', withVisitors.map(d=>({label:d.name, value:d.festivalSurvey.visitors, valueLabel:d.festivalSurvey.visitors.toLocaleString('ko-KR')+'명'})), '#1f6f5c');
+}
+
+function renderProjectCards(){
+  document.getElementById('projectCards').innerHTML = DATA.map(d=>`
+    <div class="card">
+      <h3>${d.name}</h3>
+      <div class="muni-meta">${d.chief} — ${d.chiefNote}</div>
+      <ul class="plain">${d.projects.map(p=>`<li>${p}</li>`).join('')}</ul>
+      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
+      <div class="src-box">${d.sources.map(s=>`· ${s}`).join('<br>')}</div>
+    </div>`).join('');
+}
+
+function renderRankAndPitch(){
+  const ranked = DATA.filter(d=>d.culture2026!==null && d.total2026).map(d=>({name:d.name, ratio: d.culture2026/d.total2026*100})).sort((a,b)=>b.ratio-a.ratio);
+  renderBarList('rankBox', ranked.map(r=>({label:r.name, value:r.ratio, valueLabel:r.ratio.toFixed(2)+'%'})), '#1f6f5c');
+  document.getElementById('rankBox').insertAdjacentHTML('beforeend', `<div style="font-size:13.5px;color:var(--sub);margin-top:8px;">※ 광명시·광주 동구는 2026년 문화관광 총액 확인불가로 순위에서 제외</div>`);
+
+  const pitchText = {
+    suwon:'관광객 1,500만 목표 "수원 방문의 해"를 선포했지만 주관부서(관광과) 예산 증액이 미미(+4억)하다는 점이 지역언론에 이미 보도됨 — "선언은 컸지만 실행예산은 부족" 프레임으로 기사+광고 패키지 제안.',
+    taebaek:'역대 최대 예산(+20%)에 폐광지역 대전환 등 대형 국비사업이 몰려있어 지역 이미지 쇄신 홍보 수요가 큼. 눈축제 등 관광 브랜드는 강하나 온라인 홍보 예산 규모는 작아 보임.',
+    gwangmyeong:'일반회계 최초 1조 돌파, K-아레나·테크노밸리 등 대형 개발사업 다수 — 산업단지 분양·투자유치 홍보 수요와 연계한 패키지 제안 가능.',
+    seongdong:'2026.7 신임 구청장 취임 초기로 구정 홍보 수요가 가장 높은 타이밍. 성수동 브랜드 파워를 활용한 콘텐츠 협업 제안 유효.',
+    yeongam:'문화관광 비중(6.2%)이 상대적으로 높고 왕인문화축제 등 구체적 예산이 확인된 몇 안 되는 지자체 — 2027~2028 "영암 방문의 해" 선포 예정으로 사전 홍보 파트너십 제안 시의성 높음.',
+    donggu:'2026.7 임택 구청장 3선 취임, 문화관광도시 공약 다수(국립현대미술관 유치 등) — 예산 투명성이 가장 낮아(총액도 원문 미대조) 정보공개청구 선행 후 접근 권장.',
+    yecheon:'축제예산이 의회에서 직접 삭감된 사례(활축제 8억→6억)가 확인되는 유일한 지자체 — "예산 삭감에도 효과적인 홍보 대안"이라는 메시지가 가장 설득력 있게 먹힐 곳.'
+  };
+  document.getElementById('pitchCards').innerHTML = DATA.map(d=>`
+    <div class="card">
+      <h3>${d.name}</h3>
+      <div class="muni-meta">${d.sido} · 총예산 ${fmt(d.total2026)} · 문화관광 ${fmt(d.culture2026)}(${pct(d.culture2026,d.total2026)})</div>
+      <div class="pitch">${pitchText[d.id]}</div>
+    </div>`).join('');
+}
+
+// ---------- tabs ----------
+document.querySelectorAll('#tabbar button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#tabbar button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+renderOverviewTable();
+renderCharts();
+renderPromoCards();
+renderMuniSelector();
+renderFestivalDetail();
+renderFestivalChart();
+renderProjectCards();
+renderRankAndPitch();
+</script>
+</body>
+</html>

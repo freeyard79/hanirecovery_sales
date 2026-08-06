@@ -143,6 +143,23 @@
   .action-card h4{font-size:13px;color:var(--sub);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.2px;}
   .action-card .plain{font-size:14.5px;}
   .fit-chip{display:inline-block;background:#eaf2fb;color:#174d78;border:1px solid #cfe0ef;border-radius:7px;padding:4px 9px;margin:2px 4px 2px 0;font-size:12.5px;font-weight:800;}
+
+  /* --- 관계자 연락처 등록 --- */
+  .contact-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start;}
+  @media(max-width:940px){.contact-layout{grid-template-columns:1fr;}}
+  .contact-list{display:grid;gap:12px;}
+  .contact-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+  .contact-card h3{margin:0 0 4px;font-size:20px;}
+  .contact-table{width:100%;min-width:0;font-size:14.5px;}
+  .contact-table th,.contact-table td{padding:9px 8px;}
+  .contact-form{display:grid;gap:10px;}
+  .contact-form label{font-size:13px;font-weight:800;color:var(--sub);}
+  .contact-form input,.contact-form select,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px;font:inherit;}
+  .contact-form textarea{min-height:90px;resize:vertical;}
+  .contact-form button{background:var(--accent2);color:#fff;border:0;border-radius:8px;padding:11px 14px;font-weight:800;cursor:pointer;}
+  .saved-contact{border:1px solid var(--line);border-left:5px solid var(--accent2);border-radius:0 10px 10px 0;padding:12px;margin-top:10px;background:#fbfcfb;font-size:14px;}
+  .saved-contact strong{font-size:16px;}
+  .saved-contact button{float:right;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--sub);}
 </style>
 </head>
 <body>
@@ -160,6 +177,7 @@
   <button data-tab="projects">④ 핵심사업</button>
   <button data-tab="pitch">⑤ 영업 인사이트</button>
   <button data-tab="actions">⑥ 영역별 영업 액션보드</button>
+  <button data-tab="contacts">⑦ 해당지자체 관계자 연락처</button>
 </nav>
 
 <main>
@@ -248,6 +266,56 @@
 
   <div class="action-tabs" id="actionTabs"></div>
   <div class="action-grid" id="actionBoard"></div>
+</section>
+
+<!-- ================= TAB 7: CONTACTS ================= -->
+<section id="contacts">
+  <h2 class="section-title">해당지자체 관계자 연락처</h2>
+  <p class="lead">우선 영암군·예천군 문화관광재단 조직도 기준으로 축제·관광 영업 관련 부서를 정리했습니다. 관계자 성향, 미팅 내용, 후속 액션은 이 브라우저에 저장됩니다.</p>
+
+  <div class="callout"><b>저장 방식:</b> 현재 페이지는 정적 GitHub Pages라 입력 내용은 서버가 아니라 접속한 브라우저의 localStorage에 저장됩니다. 다른 PC나 다른 브라우저와 자동 공유되지는 않습니다.</div>
+
+  <div class="muni-selector" id="contactMuniSelector"></div>
+  <div class="contact-layout">
+    <div class="contact-list" id="foundationContacts"></div>
+    <div class="card">
+      <h3>관계자 메모 등록</h3>
+      <form class="contact-form" id="contactForm">
+        <div>
+          <label for="contactName">이름/호칭</label>
+          <input id="contactName" placeholder="예: 관광축제팀 담당자">
+        </div>
+        <div>
+          <label for="contactOrg">소속/직책</label>
+          <input id="contactOrg" placeholder="예: 예천문화관광재단 관광축제팀">
+        </div>
+        <div>
+          <label for="contactPhone">연락처</label>
+          <input id="contactPhone" placeholder="예: 054-650-6045">
+        </div>
+        <div>
+          <label for="contactTendency">관계자 성향</label>
+          <select id="contactTendency">
+            <option value="우호적">우호적</option>
+            <option value="중립">중립</option>
+            <option value="검토 필요">검토 필요</option>
+            <option value="비협조적">비협조적</option>
+          </select>
+        </div>
+        <div>
+          <label for="meetingNote">미팅 내용</label>
+          <textarea id="meetingNote" placeholder="논의한 축제/관광사업, 관심 의제, 우려사항 등을 기록"></textarea>
+        </div>
+        <div>
+          <label for="nextStep">후속 액션</label>
+          <textarea id="nextStep" placeholder="자료 송부, 기자 연결, 제안서 발송 등"></textarea>
+        </div>
+        <button type="submit">관계자 메모 저장</button>
+      </form>
+      <h3 style="margin-top:22px;">저장된 메모</h3>
+      <div id="savedContacts"></div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -516,6 +584,79 @@ const FESTIVAL_BIDS = {
       source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01554951&bidPbancOrd=000'
     }
   ]
+};
+
+const FOUNDATION_CONTACTS = {
+  yeongam: {
+    name:'영암군',
+    foundation:'영암문화관광재단',
+    source:'https://yacf.or.kr/organization.cs?m=201#fest',
+    updated:'2026.8.6 확인',
+    summary:'조직도상 관광마케팅팀과 축제도시팀이 영업 접점의 핵심입니다. 왕인문화축제·영암무화과축제·DMO·SNS 홍보는 두 팀을 나누어 접근하는 편이 좋습니다.',
+    teams:[
+      {
+        team:'대표/사무국',
+        people:[
+          {role:'대표이사', name:'전고필', phone:'061-471-9401', work:'재단 업무 총괄'},
+          {role:'사무국장', name:'김태양', phone:'061-471-9402', work:'재단 사무국 업무 총괄'}
+        ]
+      },
+      {
+        team:'관광마케팅팀',
+        people:[
+          {role:'팀장', name:'임영준', phone:'061-471-9508', work:'관광마케팅 총괄, 관광트렌드 이슈 대응, 국내외 관광마케팅 성과분석, 공모사업 발굴·기획·운영'},
+          {role:'프로듀서', name:'이성민', phone:'061-471-9509', work:'영암 테마가 있는 여행, 주민주도형 마을관광축제 지원, 관광 활성화 마케팅, 민속씨름단 홍보 마케팅'},
+          {role:'프로듀서', name:'신민주', phone:'061-471-9510', work:'지역관광추진조직(DMO) 육성, 관광협의체 육성, 삼호 문화거점 조성, 공모사업 발굴'},
+          {role:'프로듀서', name:'조형빈', phone:'061-471-9511', work:'강해영 프로젝트, 누리집 콘텐츠, 재단 홍보 촬영·콘텐츠 제작, 공식 SNS 운영'},
+          {role:'프로듀서', name:'김재훈', phone:'061-471-9510', work:'영암관광굿즈 상품 기획·판매, 지역작가 네트워크 구축'}
+        ]
+      },
+      {
+        team:'축제도시팀',
+        people:[
+          {role:'팀장', name:'오세헌', phone:'061-471-9092', work:'축제도시팀 총괄, 축제 트렌드 대응, 축제·관광 이벤트 추진계획, 유관기관 협업'},
+          {role:'프로듀서', name:'천동선', phone:'061-471-9093', work:'축제·이벤트 기획운영, 신규 로컬 관광 이벤트, 문화예술·관광 거버넌스, 사업 아카이빙'},
+          {role:'프로듀서', name:'김아연', phone:'061-471-9094', work:'축제·이벤트 기획운영, 홍보 마케팅 기획·모니터링, 대외 협력 연계사업'}
+        ]
+      }
+    ]
+  },
+  yecheon: {
+    name:'예천군',
+    foundation:'예천문화관광재단',
+    source:'https://yctf.kr/organization',
+    updated:'2026.8.6 확인',
+    summary:'조직도상 관광축제팀이 활축제·삼강나루주막축제·금당야행·용궁순대축제와 DMO를 맡고 있어 1차 영업 접점입니다. 재단 홍보는 경영기획팀 매니저도 함께 확인 대상입니다.',
+    teams:[
+      {
+        team:'사무국/경영기획',
+        people:[
+          {role:'사무국장', name:'-', phone:'054-650-6042', work:'재단업무 총괄'},
+          {role:'경영기획팀 팀장', name:'-', phone:'054-650-6031', work:'경영기획팀 총괄, 부서 간 업무조정, 국·도비 확보 업무협의'},
+          {role:'경영기획팀 매니저', name:'-', phone:'054-650-7377', work:'홈페이지 및 SNS 관리 등 재단 홍보, 자료 스크랩'}
+        ]
+      },
+      {
+        team:'관광축제팀',
+        people:[
+          {role:'차장', name:'-', phone:'054-650-6045', work:'관광축제팀 총괄, 관광·축제사업 기본계획, 유관기관 대외협력 및 협의체 운영'},
+          {role:'대리', name:'-', phone:'054-650-6034', work:'관광·축제 기획운영, 활축제, 삼강나루주막축제'},
+          {role:'주임', name:'-', phone:'054-650-8244', work:'관광·축제 기획운영, 금당야행, 홍보계획·홍보물 제작, 행사 사진·영상 아카이빙'},
+          {role:'주임', name:'-', phone:'054-650-6525', work:'관광·축제 기획운영, DMO 육성, 관광 고객 설문·DB 관리, 관광통계·성과분석'},
+          {role:'매니저', name:'-', phone:'054-650-7379', work:'용궁순대축제, 범우리 맥주 페스티벌, 관광축제팀 업무'},
+          {role:'매니저', name:'-', phone:'054-650-8257', work:'관광·축제 기획운영, DMO 육성, DMO 주민협의체 파트너 관리'}
+        ]
+      },
+      {
+        team:'문화특화지역조성사업TF팀',
+        people:[
+          {role:'팀장', name:'-', phone:'054-650-8253', work:'문화특화지역조성사업 총괄, 문화정책 행정 거버넌스, 대내외 네트워크 연계협력'},
+          {role:'PL', name:'-', phone:'054-650-7375', work:'문화특화 예산 운영, 생각 솟는 실험실, 동네가 예술로'},
+          {role:'PL', name:'-', phone:'054-650-7378', work:'우리동네 문화샘터, 예술로 돌봄, 단샘의 물결, 예천 전통을 플레이하다'}
+        ]
+      }
+    ]
+  }
 };
 
 // ---------- render helpers ----------
@@ -812,6 +953,84 @@ function renderActionBoard(){
   `).join('');
 }
 
+let activeContactMuni = 'yeongam';
+
+function contactStorageKey(){
+  return `hanirecovery_contacts_${activeContactMuni}`;
+}
+
+function loadSavedContacts(){
+  try{
+    return JSON.parse(localStorage.getItem(contactStorageKey()) || '[]');
+  }catch(e){
+    return [];
+  }
+}
+
+function saveContacts(items){
+  localStorage.setItem(contactStorageKey(), JSON.stringify(items));
+}
+
+function selectContactMuni(id){
+  activeContactMuni = id;
+  renderContactMuniSelector();
+  renderFoundationContacts();
+  renderSavedContacts();
+}
+
+function renderContactMuniSelector(){
+  document.getElementById('contactMuniSelector').innerHTML = Object.entries(FOUNDATION_CONTACTS).map(([id, item]) => `
+    <button type="button" class="muni-chip ${activeContactMuni===id?'active':''}" onclick="selectContactMuni('${id}')">
+      ${item.name}<span class="chip-sub">${item.foundation}</span>
+    </button>
+  `).join('');
+}
+
+function renderFoundationContacts(){
+  const item = FOUNDATION_CONTACTS[activeContactMuni];
+  document.getElementById('foundationContacts').innerHTML = `
+    <div class="contact-card">
+      <span class="tag ok">${item.foundation}</span>
+      <h3>${item.name} 문화관광재단 조직도 요약</h3>
+      <div class="action-meta">${item.summary}</div>
+      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">조직도 출처 보기</div>
+      <div class="src-box">· <a href="${item.source}" target="_blank" rel="noopener">${item.source}</a><br>· ${item.updated}</div>
+    </div>
+    ${item.teams.map(team => `
+      <div class="contact-card">
+        <h3>${team.team}</h3>
+        <table class="contact-table">
+          <thead><tr><th>직위</th><th>성명</th><th>연락처</th><th>담당업무</th></tr></thead>
+          <tbody>
+            ${team.people.map(p => `<tr><td>${p.role}</td><td>${p.name}</td><td>${p.phone}</td><td>${p.work}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderSavedContacts(){
+  const items = loadSavedContacts();
+  document.getElementById('savedContacts').innerHTML = items.length ? items.map((item, index) => `
+    <div class="saved-contact">
+      <button type="button" onclick="deleteSavedContact(${index})">삭제</button>
+      <strong>${item.name || '이름 미입력'}</strong>
+      <div class="action-meta">${item.org || '소속 미입력'} · ${item.phone || '연락처 미입력'} · 성향: ${item.tendency}</div>
+      <div><b>미팅 내용:</b> ${item.meeting || '-'}</div>
+      <div><b>후속 액션:</b> ${item.nextStep || '-'}</div>
+      <div class="action-meta">${item.createdAt}</div>
+    </div>
+  `).join('') : '<div class="action-meta">아직 저장된 관계자 메모가 없습니다.</div>';
+}
+
+function deleteSavedContact(index){
+  const items = loadSavedContacts();
+  items.splice(index, 1);
+  saveContacts(items);
+  renderSavedContacts();
+}
+
 // ---------- tabs ----------
 document.querySelectorAll('#tabbar button').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -820,6 +1039,23 @@ document.querySelectorAll('#tabbar button').forEach(btn=>{
     document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
     document.getElementById(btn.dataset.tab).classList.add('active');
   });
+});
+
+document.getElementById('contactForm').addEventListener('submit', event=>{
+  event.preventDefault();
+  const items = loadSavedContacts();
+  items.unshift({
+    name: document.getElementById('contactName').value.trim(),
+    org: document.getElementById('contactOrg').value.trim(),
+    phone: document.getElementById('contactPhone').value.trim(),
+    tendency: document.getElementById('contactTendency').value,
+    meeting: document.getElementById('meetingNote').value.trim(),
+    nextStep: document.getElementById('nextStep').value.trim(),
+    createdAt: new Date().toLocaleString('ko-KR')
+  });
+  saveContacts(items);
+  event.target.reset();
+  renderSavedContacts();
 });
 
 renderOverviewTable();
@@ -832,6 +1068,9 @@ renderProjectCards();
 renderRankAndPitch();
 renderActionTabs();
 renderActionBoard();
+renderContactMuniSelector();
+renderFoundationContacts();
+renderSavedContacts();
 </script>
 </body>
 </html>

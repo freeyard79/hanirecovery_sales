@@ -1,570 +1,1935 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>한겨레 지역회복력평가 — 7개 지자체 예산·축제·핵심사업 비교 대시보드</title>
-<style>
-  :root{
-    --bg:#f5f3ee; --panel:#ffffff; --ink:#1c1c1c; --sub:#5b5b5b;
-    --line:#e4e0d6; --accent:#c0392b; --accent2:#1f6f5c; --warn:#b8860b;
-    --chip:#efe9dc; --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.08);
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:17px;}
-  header{padding:32px 28px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf8,#f5f3ee);}
-  header h1{margin:0 0 8px;font-size:30px;letter-spacing:-.3px;}
-  header p{margin:0;color:var(--sub);font-size:16.5px;line-height:1.65;}
-  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:13px;padding:3px 10px;border-radius:20px;margin-right:8px;vertical-align:middle;font-weight:600;}
-  nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 28px;overflow-x:auto;}
-  nav button{border:none;background:transparent;padding:16px 16px;font-size:17px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:700;}
-  nav button.active{color:var(--accent);border-bottom-color:var(--accent);}
-  main{max-width:1240px;margin:0 auto;padding:28px;}
-  section{display:none;}
-  section.active{display:block;animation:fade .25s ease;}
-  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
-  .grid{display:grid;gap:18px;}
-  .grid.cols2{grid-template-columns:1fr 1fr;}
-  .grid.cols3{grid-template-columns:repeat(3,1fr);}
-  @media(max-width:900px){.grid.cols2,.grid.cols3{grid-template-columns:1fr;}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow);}
-  .card h3{margin:0 0 6px;font-size:19px;}
-  .card .muni-meta{color:var(--sub);font-size:15px;margin-bottom:12px;line-height:1.6;}
-  table{width:100%;border-collapse:collapse;font-size:16px;}
-  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
-  th{color:var(--sub);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.3px;}
-  tr:hover td{background:#faf8f2;}
-  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
-  .tag{display:inline-block;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:700;}
-  .tag.ok{background:#e5f3ed;color:var(--accent2);}
-  .tag.est{background:#fdf3e0;color:var(--warn);}
-  .tag.no{background:#f6e8e6;color:var(--accent);}
-  .chartwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:var(--shadow);}
-  .chartwrap h3{margin:0 0 16px;font-size:18px;}
-  h2.section-title{font-size:22px;margin:0 0 6px;}
-  .lead{color:var(--sub);font-size:16px;margin:0 0 20px;max-width:880px;line-height:1.65;}
-  .callout{background:#fff8ec;border:1px solid #ecd9a8;border-radius:10px;padding:16px 18px;font-size:15.5px;margin-bottom:20px;line-height:1.65;}
-  .callout b{color:var(--warn);}
-  .festival-list{list-style:none;margin:0;padding:0;}
-  .festival-list li{padding:12px 0;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.55;}
-  .festival-list li:last-child{border-bottom:none;}
-  .festival-list .fname{font-weight:800;font-size:16.5px;}
-  .festival-list .fmeta{color:var(--sub);font-size:14px;}
-  ul.plain{margin:8px 0 0;padding-left:20px;font-size:15.5px;line-height:1.6;}
-  ul.plain li{margin-bottom:6px;}
-  .barchart-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
-  .barchart-label{width:120px;flex:none;font-weight:700;font-size:15.5px;}
-  .barchart-track{flex:1;background:#eeebe0;border-radius:7px;height:26px;overflow:hidden;}
-  .barchart-fill{height:100%;border-radius:7px;transition:width .4s ease;}
-  .barchart-value{width:200px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:15px;color:var(--sub);font-weight:700;}
-  @media(max-width:640px){.barchart-label{width:74px;font-size:13.5px;}.barchart-value{width:120px;font-size:13px;}}
-  .src{font-size:13px;color:#8b8b8b;margin-top:16px;line-height:1.7;}
-  .src a{color:#8b8b8b;}
-  .pitch{border-left:5px solid var(--accent);padding:12px 16px;background:#fbf3f0;border-radius:0 8px 8px 0;margin-top:12px;font-size:15.5px;line-height:1.6;}
-  footer{padding:30px 28px 60px;color:var(--sub);font-size:14px;max-width:1240px;margin:0 auto;line-height:1.6;}
-  .toggle-src{cursor:pointer;color:var(--accent2);font-size:14px;text-decoration:underline;user-select:none;font-weight:600;}
-  .src-box{display:none;margin-top:10px;font-size:13px;color:#8b8b8b;line-height:1.7;}
-  .src-box.open{display:block;}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한겨레지역회복력 영업 포인트</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --ink: #1d2425;
+      --muted: #667174;
+      --line: #d9dedb;
+      --green: #27745f;
+      --blue: #2e638c;
+      --red: #b34848;
+      --yellow: #a36a13;
+      --mint: #dceee8;
+      --sky: #e1edf7;
+      --rose: #f5e4e4;
+      --gold: #f3ead8;
+      --shadow: 0 12px 30px rgba(26, 36, 38, .08);
+    }
 
-  /* --- 지자체 선택 칩 --- */
-  .muni-selector{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
-  .muni-chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink);transition:.15s;text-align:left;line-height:1.4;}
-  .muni-chip:hover{border-color:var(--accent);}
-  .muni-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow);}
-  .muni-chip .chip-sub{display:block;font-size:12.5px;font-weight:600;opacity:.85;margin-top:3px;}
-  .muni-chip.no-data{opacity:.75;}
+    * { box-sizing: border-box; }
 
-  /* --- 축제 상세 패널 --- */
-  .fest-detail-head{margin-bottom:18px;}
-  .fest-detail-head h3{font-size:26px;margin:0 0 6px;}
-  .fest-detail-head .muni-meta{font-size:16px;}
-  .fest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
-  @media(max-width:820px){.fest-grid{grid-template-columns:1fr;}}
-  .fest-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);}
-  .fest-card .fname{font-size:20px;font-weight:800;margin:0 0 6px;line-height:1.3;}
-  .fest-card .fdesc{font-size:14.5px;color:var(--sub);margin-bottom:16px;}
-  .fest-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-  .fest-stats .stat{background:#f6f4ea;border-radius:12px;padding:12px 8px;text-align:center;}
-  .fest-stats .stat .stat-label{font-size:12.5px;color:var(--sub);font-weight:700;margin-bottom:5px;letter-spacing:.2px;}
-  .fest-stats .stat .stat-value{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all;}
-  @media(max-width:520px){.fest-stats{grid-template-columns:1fr 1fr;}}
-  .fest-contact{font-size:14.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:12px;margin-top:2px;}
-  .fest-contact b{color:var(--ink);}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Malgun Gothic", Arial, sans-serif;
+      letter-spacing: 0;
+    }
 
-  /* --- 평가 선정사유 박스 & 우선순위 배지 --- */
-  .eval-box{background:#eef3f1;border:1px solid #cfe0da;border-radius:10px;padding:16px 18px;margin-bottom:18px;font-size:15px;line-height:1.65;}
-  .eval-box .eval-tag{display:inline-block;background:var(--accent2);color:#fff;font-size:13px;font-weight:800;padding:4px 11px;border-radius:7px;margin-right:8px;}
-  .eval-box .eval-runnerup{display:block;margin-top:8px;font-size:13.5px;color:var(--sub);}
-  .tier-badge{display:inline-block;font-size:13.5px;font-weight:800;padding:5px 12px;border-radius:9px;margin-bottom:12px;}
-  .tier-badge.t1{background:#fdecea;color:#a3241c;border:1.5px solid #f0a49c;}
-  .tier-badge.t2{background:#fff4e0;color:#8a5a00;border:1.5px solid #eeca85;}
-  .tier-badge.t3{background:#eeeeee;color:#666;border:1.5px solid #dcdcdc;}
-  .story-note{font-size:13.5px;color:#1a5aa6;margin-top:12px;background:#eaf2fb;border-radius:9px;padding:10px 12px;border-left:4px solid #2f6fb3;line-height:1.55;}
-  .story-note b{color:#0f3d73;}
+    button, input, select, textarea {
+      font: inherit;
+    }
 
-  /* --- 예산 인포그래픽 카드 --- */
-  .budget-grid{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));}
-  .budget-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);}
-  .budget-card .bc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;}
-  .budget-card .bc-name{font-size:21px;font-weight:800;line-height:1.3;}
-  .budget-card .bc-meta{font-size:13px;color:var(--sub);margin-top:3px;}
-  .budget-card .bc-kind{background:var(--chip);color:var(--ink);font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap;flex:none;}
-  .budget-stat-main{margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line);}
-  .budget-stat-main .bc-label{font-size:12.5px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
-  .budget-stat-main .bc-value{font-size:30px;font-weight:800;color:var(--accent);line-height:1.3;}
-  .budget-stat-main .bc-change{display:inline-block;font-size:13px;font-weight:800;padding:3px 9px;border-radius:7px;margin-left:8px;vertical-align:middle;}
-  .budget-stat-main .bc-change.up{background:#fdecea;color:#a3241c;}
-  .budget-stat-main .bc-change.down{background:#e5f3ed;color:var(--accent2);}
-  .budget-stat-main .bc-change.na{background:#eee;color:#777;}
-  .budget-stat-main .bc-note{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.55;}
-  .budget-culture .bc-label{font-size:12.5px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
-  .budget-culture .bc-culture-row{display:flex;align-items:center;gap:12px;margin-top:9px;}
-  .budget-culture .bc-culture-value{font-size:18px;font-weight:800;color:var(--accent2);white-space:nowrap;flex:none;}
-  .budget-culture .bc-culture-track{flex:1;background:#eeebe0;border-radius:7px;height:16px;overflow:hidden;}
-  .budget-culture .bc-culture-fill{height:100%;background:var(--accent2);border-radius:7px;}
-  .budget-culture .bc-culture-pct{flex:none;font-size:14px;font-weight:800;color:var(--ink);width:52px;text-align:right;}
-  .budget-culture .bc-note{font-size:12.5px;color:var(--sub);margin-top:9px;line-height:1.55;}
-</style>
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .sidebar {
+      background: #1e3332;
+      color: #f6fbf8;
+      padding: 22px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #e8f3ef;
+      color: #1e3332;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand span {
+      display: block;
+      color: #b8c9c5;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .nav button {
+      color: #e9f2ef;
+      background: transparent;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .side-block {
+      border-top: 1px solid rgba(255,255,255,.14);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .side-block h2 {
+      font-size: 12px;
+      color: #b8c9c5;
+      font-weight: 700;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .legend {
+      display: grid;
+      gap: 9px;
+      font-size: 13px;
+      color: #dce8e4;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .main {
+      padding: 24px 28px 36px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      margin: 8px 0 0;
+      max-width: 740px;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn,
+    .primary-btn,
+    .ghost-btn {
+      min-height: 38px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      white-space: nowrap;
+    }
+
+    .primary-btn {
+      background: var(--green);
+      color: white;
+    }
+
+    .ghost-btn,
+    .icon-btn {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .icon-btn {
+      width: 38px;
+      padding: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .area-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .area-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    .area-card.active {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(39, 116, 95, .16), var(--shadow);
+    }
+
+    .area-card strong {
+      font-size: 20px;
+    }
+
+    .area-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .area-overview {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .area-overview h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .area-overview p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .area-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .area-tabs button {
+      min-height: 38px;
+      border-radius: 7px;
+      padding: 0 14px;
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .area-tabs button.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .fit-list li {
+      border-left: 4px solid var(--green);
+      background: #f4faf7;
+    }
+
+    .bid-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bid-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfb;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .bid-card strong {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .bid-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bid-card a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .no-bid {
+      border-left: 4px solid var(--yellow);
+      background: #fffaf0;
+    }
+
+    mark.highlight {
+      background: #fff1b8;
+      color: #59410d;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .filters {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.7fr repeat(4, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fbfcfb;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 9px 10px;
+      min-height: 38px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.08fr) minmax(360px, .92fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 620px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f0f3f1;
+      color: #4e5b5d;
+      font-size: 12px;
+    }
+
+    tr {
+      background: white;
+    }
+
+    tr:hover,
+    tr.selected {
+      background: #eef6f2;
+    }
+
+    .place-btn {
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 0;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .b-econ { background: var(--mint); color: #1f6654; }
+    .b-env { background: var(--sky); color: #245f87; }
+    .b-social { background: var(--gold); color: #815510; }
+    .b-risk { background: var(--rose); color: #963c3c; }
+    .b-neutral { background: #edf0ef; color: #546062; border-color: #d9dedb; }
+
+    .score {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #eef6f2;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .detail {
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-detail {
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff, #f7faf8);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-detail h3 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .hero-detail p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .detail-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .section h4 {
+      margin: 0 0 9px;
+      font-size: 14px;
+      color: #394547;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .kv div:nth-child(odd) {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-list li {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfcfb;
+      line-height: 1.45;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: #edf0ef;
+      border-radius: 8px;
+    }
+
+    .tabs button {
+      flex: 1;
+      min-height: 34px;
+      border-radius: 6px;
+      background: transparent;
+      color: #516063;
+      font-weight: 700;
+    }
+
+    .tabs button.active {
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(180px, 1fr));
+      gap: 12px;
+      overflow: auto;
+      padding-bottom: 8px;
+    }
+
+    .lane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 360px;
+    }
+
+    .lane h3 {
+      margin: 0;
+      padding: 13px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .deal {
+      margin: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      background: #fbfcfb;
+    }
+
+    .deal strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .network-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .network-card h3 {
+      margin: 0 0 9px;
+      font-size: 16px;
+    }
+
+    .network-card p {
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+
+    .brief {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .brief h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .brief textarea {
+      width: 100%;
+      min-height: 420px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      line-height: 1.6;
+      background: #fbfcfb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .stats,
+      .area-cards,
+      .area-overview,
+      .filters,
+      .layout,
+      .network-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media print {
+      .sidebar, .topbar .actions, .filters, .panel:first-child, .tabs {
+        display: none !important;
+      }
+      .app, .layout {
+        display: block;
+      }
+      .main {
+        padding: 0;
+      }
+      .panel {
+        box-shadow: none;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="badge">한겨레 지역회복력평가</div><span style="font-size:13px;color:var(--sub);">영업 지원 대시보드 (내부용) · 2026.7.25 기준 조사</span>
-  <h1>7개 지자체 예산·축제·핵심사업 비교 대시보드</h1>
-  <p>경기 수원시 · 강원 태백시 · 경기 광명시 · 서울 성동구 · 전남 영암군 · 광주 동구 · 경북 예천군 — 2026년도 예산 기준. 공개된 뉴스보도·지자체 홈페이지·지방재정365와 문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표를 근거로 작성했으며, 원문 대조가 안 된 항목은 "확인불가/추정"으로 표기했습니다.</p>
-</header>
-
-<nav id="tabbar">
-  <button data-tab="overview" class="active">① 예산 총괄비교</button>
-  <button data-tab="promo">② 홍보비 투명성</button>
-  <button data-tab="festival">③ 축제·관광정보</button>
-  <button data-tab="projects">④ 핵심사업</button>
-  <button data-tab="pitch">⑤ 영업 인사이트</button>
-</nav>
-
-<main>
-
-<!-- ================= TAB 1: OVERVIEW ================= -->
-<section id="overview" class="active">
-  <h2 class="section-title">2026년도 예산 총괄 비교</h2>
-  <p class="lead">7개 지자체의 2026년도 예산 규모와 <b>체육 예산을 제외한</b> 문화·관광 순수 분야 예산, 그리고 전체 예산 대비 비중(%)을 비교합니다. 총예산 규모 차이가 크므로(3.5조원~3,038억원) 절대액과 비중을 함께 확인하세요.</p>
-
-  <div class="callout">⚠ 지자체마다 예산서 공개방식·분야 분류기준이 달라 원자료의 "문화관광" 항목 범위가 제각각입니다. 수원시(문화관광체육국)·성동구(문화·체육 분야)는 원자료에서 체육 예산이 합산돼 있어, 확인 가능한 체육 관련 세부항목(수원 체육진흥과 823억, 성동구 체육시설운영 229.8억)을 제외하고 문화·관광 순수 예산으로 재계산했습니다. 나머지 지자체는 원자료 자체가 체육을 포함하지 않는 "문화·관광" 분류로 추정됩니다.</div>
-
-  <div class="chartwrap"><h3>2026년도 총예산 규모 비교 (억원)</h3><div id="rankTotal"></div></div>
-  <div class="chartwrap"><h3>문화·관광 예산 비교 (체육 제외, 억원 · 괄호는 전체예산 대비 비중)</h3><div id="rankCulture"></div></div>
-
-  <h2 class="section-title" style="font-size:18px;margin-top:26px;">지자체별 예산 상세</h2>
-  <div class="grid budget-grid" id="budgetCards"></div>
-</section>
-
-<!-- ================= TAB 2: PROMO BUDGET ================= -->
-<section id="promo">
-  <h2 class="section-title">홍보비(공보·언론홍보) 예산 투명성 현황</h2>
-  <p class="lead">"홍보예산이 한정적이니 기사+광고 패키지를 제안"하는 영업 논리의 핵심 근거 자료입니다. 7곳 모두 공개 검색·지자체 홈페이지만으로는 <b>"홍보비" 단일 항목의 정확한 금액을 확인하지 못했습니다</b> — 이 자체가 중요한 영업 포인트입니다 (아래 ⑤ 영업 인사이트 참고).</p>
-
-  <div class="callout"><b>핵심 발견:</b> 7개 지자체 모두 세출예산서(사업설명서)가 PDF 또는 JS 렌더링 페이지로만 공개되어 있어, 시민이 "홍보비가 얼마인지" 직접 확인하기 매우 어려운 구조입니다. 각 지자체의 SNS·계도지·보도자료 운영은 확인되지만 예산액은 대부분 비공개 수준입니다.</div>
-
-  <div class="grid cols2" id="promoCards"></div>
-</section>
-
-<!-- ================= TAB 3: FESTIVAL ================= -->
-<section id="festival">
-  <h2 class="section-title">축제 및 관광 정보</h2>
-  <p class="lead">문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표를 7개 지자체와 매칭해 반영했습니다. 축제별 개최기간·예산(국비/지방비/기타)·방문객수·전담조직·담당부서 연락처까지 공식 제출 자료 기준입니다.</p>
-
-  <div class="callout">📋 <b>공식 조사 매칭 결과:</b> 7곳 중 6곳(수원·태백·광명·영암·광주 동구·예천)은 조사표에 축제가 등록돼 있어 공식 수치로 교체했습니다. <b>성동구는 이 조사에 제출 이력이 없어</b> 이전과 같이 언론보도 기반 추정 정보로 남겨두었습니다 — 정보공개청구 시 우선 확인 대상입니다.</div>
-
-  <div class="callout">🎯 <b>축제별 영업 우선순위 산정 기준:</b> 사내보고 PPT(2026.7.21, 제2차 지역회복력 진행경과) 4페이지의 "우선검토 지자체 선정 이유"를 기준으로, 각 지자체 축제를 ① <b>상업적 규모</b>(예산·방문객, 지자체 내 상대비교로 1~3순위 배지) ② <b>평가 스토리 연계성</b>(해당 지자체가 선정된 이유와 축제 주제가 직접 연결되는지, 🔗 배지)의 두 축으로 함께 표기했습니다. 1순위는 광고 패키지 협상 여지가 큰 축제, 🔗 배지는 예산 규모와 무관하게 지역회복력 평가 기사와 결합하기 좋은 "스토리형" 축제를 의미합니다.</div>
-
-  <div class="chartwrap"><h3>조사표 기준 축제 예산 합계 (억원, 성동구는 조사표 미제출로 제외)</h3><div id="rankFestivalBudget"></div></div>
-  <div class="chartwrap"><h3>조사표 기준 축제 방문객수 합계 (명)</h3><div id="rankFestivalVisitors"></div></div>
-
-  <h2 class="section-title" style="font-size:18px;margin-top:26px;">지자체 선택 — 클릭하면 해당 지자체 축제만 표시됩니다</h2>
-  <div class="muni-selector" id="muniSelector"></div>
-  <div id="festivalDetail"></div>
-</section>
-
-<!-- ================= TAB 4: PROJECTS ================= -->
-<section id="projects">
-  <h2 class="section-title">2026년 핵심사업 / 시정·군정 방향</h2>
-  <p class="lead">2026년 6월 지방선거로 다수 지자체에서 단체장이 교체·재선되었습니다. 취임 시점은 홍보 수요가 높아지는 시기로 영업 타이밍 참고자료입니다.</p>
-  <div class="grid cols2" id="projectCards"></div>
-</section>
-
-<!-- ================= TAB 5: PITCH ================= -->
-<section id="pitch">
-  <h2 class="section-title">영업 인사이트</h2>
-  <p class="lead">위 데이터를 종합한 지자체별 접근 우선순위와 제안 각도입니다.</p>
-
-  <div class="card" style="margin-bottom:18px;">
-    <h3>총예산 대비 문화관광 예산 비중 순위 (숫자가 클수록 축제·관광 예산 협상 여지가 큼)</h3>
-    <div id="rankBox" style="margin-top:12px;"></div>
-  </div>
-
-  <div class="grid cols2" id="pitchCards"></div>
-
-  <div class="card" style="margin-top:18px;">
-    <h3>공통 결론</h3>
-    <ul class="plain">
-      <li><b>홍보비 비공개 = 협상 지렛대.</b> 7곳 모두 "홍보비" 단독 항목이 공개 예산서에서 특정되지 않습니다. 즉 지자체 스스로도 홍보 효과를 정량 관리하지 못하고 있을 가능성이 높고, "기사+광고 패키지"가 예산 대비 효과를 보여주는 대안으로 제안하기 좋습니다.</li>
-      <li><b>축제 예산은 삭감 압박을 받는 항목.</b> 예천군(활축제 8억→6억 삭감), 성동구(신임 구청장 교체) 등에서 확인되듯 축제·행사성 경비는 의회 심의에서 우선 삭감 대상이 되는 경우가 많습니다. "효율적인 홍보 채널"이라는 대안 제시가 설득력을 가질 수 있습니다.</li>
-      <li><b>단체장 교체 지역(태백시 제외 전체) 은 취임 초 홍보 수요가 급증하는 시기</b>이므로 2026년 하반기가 영업 적기입니다.</li>
-      <li><b>정확한 금액이 필요하면 정보공개청구가 가장 확실합니다.</b> 각 지자체 기획예산과/홍보(공보)담당관실에 "2026년도 홍보매체비·광고료·축제행사비 세부내역" 정보공개청구를 권장합니다 (조사 방법상 한계 참고).</li>
-    </ul>
-  </div>
-
-  <div class="callout" style="margin-top:18px;">
-    <b>조사 방법상 한계:</b> 대부분의 지자체 예산서·지방재정365(lofin.mois.go.kr)는 JavaScript로 렌더링되는 게시판·PDF 첨부 구조라 자동 조사로는 세출명세서 원문의 "홍보비" 세목까지 도달하지 못했습니다. 대시보드의 예산 총액·분야별 수치는 언론 보도자료·지자체 공지사항 기준이며, 최종 영업자료로 쓰기 전 ①지자체 홈페이지 예산서 PDF 원문 대조, ②지방재정365 세부 조회, ③정보공개청구 중 최소 1개 방법으로 재확인할 것을 권장합니다.
-  </div>
-</section>
-
-</main>
-
-<footer>
-  데이터 출처는 각 카드 하단 "출처 보기"에서 확인할 수 있습니다. 본 대시보드는 2026년 7월 25일 기준 공개된 뉴스보도·지자체 홈페이지·지방재정365 자료를 취합한 내부 영업 참고자료이며, 법적 효력이 있는 공식 예산 문서가 아닙니다. 정확한 수치는 반드시 각 지자체 정보공개청구를 통해 재확인하시기 바랍니다.
-</footer>
-
-<script>
-const DATA = [
-  {
-    id:'suwon', name:'수원시', sido:'경기도', kind:'특례시', chief:'이재준 시장', chiefNote:'2026년 예산은 재선 체제(임기중)',
-    evalType:'종합부문', evalReason:'환경·경제·사회 전 영역이 고른 수준을 보이고, 자원순환과 지역경제 정책을 비교적 종합적으로 실행', runnerUp:null,
-    total2026: 35190, changePct:10.32, totalNote:'전년 31,899억 대비 +10.32%(+3,291억), 2025.12.19 시의회 의결',
-    culture2026: 684, cultureNote:'문화예술과 505억+관광과 179억 (체육진흥과 823억은 제외, 원자료는 문화관광체육국 전체 1,508억)',
-    promo:{status:'no', text:'단일 "홍보비" 총액 확인불가. 2026 추경에서 "수원 방문의 해" 홍보 870만원+홍보여비 695만원만 확인(소액 증액분).', note:'관광과 예산 179억원은 전년比 4억 증액에 그쳐 "홍보예산 부족" 지적이 지역 언론(인천일보)에서 이미 제기됨.'},
-    festivalSurvey:{official:true, count:6, budgetEok:49.63, visitors:1542062, note:'문체부 조사표 기준 6개 축제 합산. 대형 상설행사(화성문화제·미디어아트)가 예산·방문객을 견인.'},
-    festivals:[
-      {name:'제63회 수원화성문화제', tier:1, period:'10.4~10.11(8일)', desc:'전통역사 · 수원화성 일원 · 1964년 최초개최 · 매년', visitors:'709,154명 (외국인 21,274명)', budget:'24.43억원 (국비 6.98억+지방비 17.29억+기타 0.16억)', org:'수원시 관광과', contact:'관광과 031-5191-3068', storyFit:'"종합부문" 선정사유(환경·경제·사회 균형+지역경제)와 부합하는 대표 관광경제 축제 — 세계유산 브랜드+외국인 유치까지 겸비해 기사+광고 결합 최우선 대상'},
-      {name:'2026 수원화성 미디어아트', tier:1, period:'10.3~10.18(16일)', desc:'문화예술 · 수원화성 일원 · 2021년 최초개최 · 매년', visitors:'617,677명', budget:'12.0억원 (지방비 12.0억)', org:'(재)수원문화재단', contact:'관광과 031-5191-3084', storyFit:null},
-      {name:'2026 수원 국가유산 야행', tier:2, period:'8.14~8.16(3일)', desc:'전통역사 · 화홍문, 방화수류정 일원 · 2017년 최초개최 · 매년', visitors:'105,231명', budget:'4.2억원 (국비 1.68억+지방비 2.52억)', org:'(재)수원문화재단', contact:'문화예술과 031-5191-3085', storyFit:null},
-      {name:'2026 수원연극축제', tier:2, period:'5.16~5.17(2일)', desc:'문화예술 · 경기상상캠퍼스 · 1996년 최초개최 · 매년', visitors:'60,000명', budget:'5.2억원 (지방비 5.2억)', org:'수원시 문화예술과', contact:'문화예술과 031-5191-2391', storyFit:null},
-      {name:'2026 수원재즈페스티벌', tier:3, period:'9.19~9.20(2일)', desc:'문화예술 · 광교호수공원 일원 · 2014년 최초개최 · 매년', visitors:'20,000명', budget:'2.3억원 (지방비 2.3억)', org:'수원시 문화예술과', contact:'문화예술과 031-5191-2391', storyFit:null},
-      {name:'2026 만석거 새빛축제', tier:3, period:'4.3~4.12(10일)', desc:'문화예술 · 만석거 일원 · 2024년 최초개최 · 매년', visitors:'30,000명', budget:'1.5억원', org:'수원시 관광과', contact:'관광과 031-5191-3084', storyFit:null}
-    ],
-    projects:['2026~2027 수원 방문의 해(관광객 1,500만 목표, "Suwon For YOU")','첨단과학연구도시: 탑동이노베이션밸리·북수원테크노밸리, 수원경제자유구역(100만평) 지정 추진','글로벌 문화관광도시: "세계 3대 축제의 도시" 목표, K-컬처 산업화','AI스마트정책국 신설, 새빛톡톡 수원GPT, 무상교통·생리용품 등 생활비 절감'],
-    sources:['경인일보 kyeongin.com/article/1756664','서울경제 sedaily.com/article/14160569','인천일보(문화관광체육국 예산) v.daum.net/v/20260128201502096','이투데이 etoday.co.kr/news/view/2534353','오마이뉴스 ohmynews.com (수원 방문의 해)','경기신문 kgnews.co.kr/news/article.html?no=905080','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
-  },
-  {
-    id:'taebaek', name:'태백시', sido:'강원도', kind:'시', chief:'이상호 시장', chiefNote:'민선9기 재선',
-    evalType:'환경 · 탄소중립형', evalReason:'폐광지역의 산업전환과 주민참여형 재생에너지 수익공유를 결합한 사례의 대표성과 현장성이 높게 평가됨', runnerUp:'강원 춘천시(정량평가는 앞섰으나 사례 차별성을 고려해 태백시를 우선검토 지역으로 정리)',
-    total2026: 6007, changePct:19.99, totalNote:'전년 5,007억 대비 +19.99%(+1,000억), 역대 최대. 일반회계 4,941억+특별회계 1,066억',
-    culture2026: 389, cultureNote:'문화·관광 분야(보도자료 기준 분야별 세출)',
-    promo:{status:'no', text:'"홍보/공보" 세부 사업명·금액 확인불가.', note:'SNS기자단(4명), 관광 SNS 서포터즈(10명) 등 채널은 운영 중이나 예산 비공개. 유사규모 지자체 관행상 문화관광 예산(389억)의 0.1~0.3% 내외(6~18억원)로 추정(추정치, 확정 아님).'},
-    festivalSurvey:{official:true, count:4, budgetEok:26.89, visitors:756016, note:'문체부 조사표 기준 4개 축제 합산. 눈축제가 예산·방문객의 절반 이상을 차지.'},
-    festivals:[
-      {name:'제33회 태백산 눈축제', tier:1, period:'1.31~2.8(9일)', desc:'자연생태 · 태백산 국립공원 당골광장 · 1994년 최초개최 · 매년', visitors:'526,304명', budget:'14.27억원 (지방비 13.77억+기타 0.5억)', org:'재단법인 태백시문화재단', contact:'문화관광과 033-550-2349', storyFit:null},
-      {name:'제11회 한강,낙동강발원지 축제', tier:2, period:'7.25~8.2(9일)', desc:'자연생태 · 황지연못, 검룡소 일원 · 2016년 최초개최 · 매년', visitors:'194,212명', budget:'9.32억원 (지방비 9.32억)', org:'재단법인 태백시문화재단', contact:'문화관광과 033-550-2349', storyFit:null},
-      {name:'태백 천상의 산나물 축제', tier:3, period:'4.24~4.26(3일)', desc:'지역특산물 · 장성 탄탄마당 · 2018년 최초개최 · 매년', visitors:'29,500명', budget:'2.55억원 (지방비 2.5억+기타 0.05억)', org:'태백시', contact:'농업과 033-550-2383', storyFit:null},
-      {name:'제3회 탄광문화고기축제', tier:3, period:'8.7~8.8(2일)', desc:'지역특산물 · 철암 쇠바우골 탄광문화 장터 · 2024년 최초개최 · 매년', visitors:'6,000명', budget:'0.75억원 (지방비 0.75억)', org:'전국한우협회 강원특별자치도지회 태백시지부', contact:'축산과 033-550-7150', storyFit:'"폐광지역 산업전환"(평가 선정사유)과 주제적으로 가장 직접 연결되는 축제 — 예산·방문객 규모는 작지만 "탄광→관광" 스토리텔링 기사에 결합하기 좋음'}
-    ],
-    projects:['폐광지역 대전환 사업(6,475억원, 예비타당성 면제)','청정메탄올 사업(3,540억원, 예타 통과)','산림목재클러스터 조성(77억, 착공)','출산~대학졸업 1인당 1.3억원 지원 등 복지공약','태백사랑상품권 44억, 하장성 관광경관 개선 20억'],
-    sources:['일간투데이 dtoday.co.kr/news/articleView.html?idxno=741399','신아일보 shinailbo.co.kr/news/articleView.html?idxno=2157527','태백시청 정보공개 taebaek.go.kr/www/contents.do?key=1953','뉴스핌(이상호 시장 인터뷰) newspim.com/news/view/20260603000543','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
-  },
-  {
-    id:'gwangmyeong', name:'광명시', sido:'경기도', kind:'시', chief:'박승원 시장', chiefNote:'2026 시정연설 기준',
-    evalType:'환경 · 자원순환형', evalReason:'대형생활폐기물의 처리 경로 개선과 재활용 성과, 시민사회와 행정 간 자원순환 거버넌스가 함께 작동한다는 것을 높이 평가함', runnerUp:'광주 동구(다회용기·수리수선·재활용품 포인트 보상 등 생활권 단위 자원순환 플랫폼 운영으로 차순위 검토)',
-    total2026: 13471, changePct:18.8, totalNote:'전년 11,343억 대비 +18.8%, 일반회계 사상 최초 1조원 돌파(2025.12.19 의결)',
-    culture2026: null, cultureNote:'2026년 문화관광 분야 총액 확인불가 (2020년 참고자료: 세출대비 4.41%, 321.59억 — 최신자료 아님)',
-    promo:{status:'no', text:'"홍보기획관" 부서(온라인소통팀 등) 존재, SNS·시민홍보기자단 운영 확인되나 2026년 세부 예산 확인불가.', note:'2022년 시의회 회의록에 "홍보담당관 소관 예산" 삭감 사례 존재 — 별도 항목으로 편성되는 관행 방증. 정부광고통합지원시스템(GOAD)에서 광명시 집행내역 확인 가능하나 자동조회 실패, 직접 조회 필요.'},
-    festivalSurvey:{official:true, count:5, budgetEok:11.22, visitors:161493, note:'문체부 조사표 기준 5개 축제 합산 — 7개 지자체 중 축제 예산 규모가 가장 작음(광명동굴 빛축제도 도시공사 주관으로 2.9억에 불과). 축제 자체는 "자원순환형" 선정사유와 직접 연관성이 낮아 별도 스토리텔링 소재 결합이 필요.'},
-    festivals:[
-      {name:'페스티벌 광명', tier:1, period:'10.3~10.4(2일)', desc:'문화예술 · 철산 상업지구 일대 · 2022년 최초개최 · 매년', visitors:'51,260명', budget:'5.0억원 (지방비 5.0억)', org:'광명시 문화관광과', contact:'문화관광과 02-2680-2787', storyFit:null},
-      {name:'2026년 제4회 광명동굴 빛 축제', tier:1, period:'10.2~10.3(2일)', desc:'문화예술 · 광명동굴 일대 · 2023년 최초개최 · 매년', visitors:'53,936명', budget:'2.9억원 (지방비 2.9억)', org:'광명도시공사', contact:'문화관광과 02-2680-6059', storyFit:null},
-      {name:'제23회 광명시평생학습축제', tier:2, period:'10.17~10.18(2일)', desc:'주민화합 · 평생학습원 일대 · 2002년 최초개최 · 매년', visitors:'32,000명', budget:'1.27억원 (지방비 1.27억)', org:'광명시 평생학습원', contact:'평생학습원 02-2680-6200', storyFit:null},
-      {name:'광명마당극축제', tier:3, period:'9.11~9.13(3일)', desc:'문화예술 · 광명시민운동장 일대 · 2024년 최초개최 · 매년', visitors:'10,388명', budget:'1.7억원 (지방비 1.7억)', org:'광명문화재단', contact:'문화관광과 02-2680-6213', storyFit:null},
-      {name:'광명 봄꽃축제', tier:3, period:'4.10~4.11(2일)', desc:'자연생태 · 한내천 및 소하 상업지구 일대 · 2025년 최초개최 · 매년', visitors:'13,909명', budget:'0.35억원 (지방비 0.35억)', org:'광명문화재단', contact:'문화관광과 02-2680-6213', storyFit:null}
-    ],
-    projects:['광명시흥 테크노밸리 도시첨단산업단지(2026 분양개시, 6대 신성장산업)','K-아레나 유치(타당성조사·기본계획)','광명시흥 3기 신도시(385만평)','광명사랑화폐 136억(가정의달 캐시백 신설)','생활SOC 19개 시설 개관, 10개 시설 착공'],
-    sources:['전국매일신문 jeonmae.co.kr/news/articleView.html?idxno=1202133','머니투데이 mt.co.kr/policy/2025/11/13/2025111310521417905','G밸리타임스 gvalleytimes.com/news/articleView.html?idxno=3086','광명시 2026 시정연설 gm.go.kr/pd/psw/PDPSW_12000/PDPSW_12000_2026.jsp','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
-  },
-  {
-    id:'seongdong', name:'성동구', sido:'서울특별시', kind:'자치구', chief:'유보화 구청장', chiefNote:'2026.7.1 취임(민선9기, 前 정원오 구청장)',
-    evalType:'경제 · 혁신경제형', evalReason:'성수동의 산업집적과 소셜벤처 생태계, 젠트리피케이션에 대응한 상생관리 정책이 연결돼 혁신의 성과와 지역의 지속가능성을 함께 고려', runnerUp:null,
-    total2026: 7642, changePct:5.89, totalNote:'전년 7,217억 대비 +5.89%(+425억), 前 정원오 구청장 편성분',
-    culture2026: 160.5, cultureNote:'문화·체육 전체 390.3억 중 체육시설운영 229.8억을 제외한 문화·관광 추정치(대표행사 6억 포함, 나머지 세부항목 미공개)',
-    promo:{status:'no', text:'2026년 홍보비 확정치 확인불가.', note:'과거자료(2019~2022) 참고: 계도지 예산 약 4.6~5억원/년, SNS콘텐츠 제작+카카오톡채널 발송용역 3,750~3,850만원/년, 신문스크랩(아이서퍼) 약 1,900만원/년. 서울 25개구 계도지 총액 연 113억원 규모(2020)로 매년 증가 추세 — 성동구도 유사 추정.'},
-    festivalSurvey:{official:false, count:null, budgetEok:null, visitors:null, note:'⚠ 문체부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표에 성동구 제출 축제가 없음(7개 지자체 중 유일). 아래 정보는 언론보도 기반 추정치이며 공식 조사 데이터가 아님. 예산 미확인으로 정량적 우선순위 산정이 불가해 아래는 평가 선정사유와의 스토리 연계성만으로 정렬했습니다.'},
-    festivals:[
-      {name:'크리에이티브X성수', tier:1, period:'9월(2025: 9.15~21)', desc:'성수동 일대(에스팩토리·헤이그라운드 등), 서울숲재즈페스티벌·뮤직성수 통합', visitors:'확인불가', budget:'대표행사 4종 합산 6억원 중 일부', storyFit:'"혁신경제형" 선정사유(성수동 산업집적·소셜벤처 생태계)를 축제로 구현한 사실상 유일한 콘텐츠 — 예산 미확인이지만 스토리 연계성 최고, 정보공개청구 최우선 대상'},
-      {name:'2026 서울국제정원박람회', tier:2, period:'5.1~10.27(180일)', desc:'서울숲·성수 일대 167개 정원, 서울시 주관 대형행사', visitors:'역대 최대 규모(수치 미공개)', budget:'서울시 주관, 성동구 분담분 확인불가', storyFit:null},
-      {name:'서울숲 재즈 페스티벌', tier:2, period:'9월', desc:'서울숲 공원 내 재즈 공연', visitors:'확인불가', budget:'상동', storyFit:null},
-      {name:'응봉산 개나리축제', tier:3, period:'3.27~3.28', desc:'응봉산 팔각정, 봄꽃축제', visitors:'확인불가', budget:'확인불가', storyFit:null}
-    ],
-    projects:['(신임) 재개발·재건축 신속관리추진단 신설(취임 1호 결재)','동북선 경전철 3호선 금호역 연장','삼표레미콘 부지·서울숲 일대 문화산업 혁신거점 조성','한전부지·마장동 축산물시장·용답동 자동차시장 현대화','AI 미래교육벨트, 성수동 수제화 특화산업 29억(전용펀드 50억 조성)'],
-    sources:['헤럴드경제 biz.heraldcorp.com/article/10638800','시정일보 sijung.co.kr/news/articleView.html?idxno=421378','헤럴드경제(취임) biz.heraldcorp.com/article/10794456','헤럴드경제(인수위) biz.heraldcorp.com/article/10791906','미디어오늘(계도지 예산) mediatoday.co.kr/news/articleView.html?idxno=305507']
-  },
-  {
-    id:'yeongam', name:'영암군', sido:'전라남도', kind:'군', chief:'우승희 군수', chiefNote:'민선8기, "그린웨이브 영암"',
-    evalType:'경제 · 지역순환경제형', evalReason:'지역화폐·공공조달·지역순환경제기금과 지역 내 고용·기업 협력 정책을 조례와 제도로 연결한 점이 평가됨. 단, 대불산단 반복적 중대재해 이슈', runnerUp:'인천 연수구(지역화폐·기업 연계 사례를 차순위 검토, 광역시·기업 역할이 큰 만큼 구 차원 고유 성과 구분 필요)',
-    total2026: 7191, changePct:1.08, totalNote:'2026년도안(+1.08%, 미확정 "안" 단계), 일반회계 6,532억+특별회계 659억',
-    culture2026: 445, cultureNote:'문화 및 관광 분야, 세출 비중 6.2%',
-    promo:{status:'no', text:'"홍보/공보" 단일 항목 금액 확인불가.', note:'공식 SNS 구독자 1.6만(2022)→11.4만(2026.6) 급증, 외국인 대상 홍보영상·숏폼 제작 중이나 예산 비공개. 유사규모 군단위 관행상 5~15억원 내외로 추정(확정 아님).'},
-    festivalSurvey:{official:true, count:4, budgetEok:19.1, visitors:249222, note:'문체부 조사표 기준 4개 축제 중 2개(영암무화과축제·월출산국화축제)는 예산 미확정. 왕인문화축제가 예산·방문객 모두 최대. 단, 대불산단 중대재해 이슈가 진행형이라 접촉 전 리스크 확인 필요(영업 인사이트 탭 참고).'},
-    festivals:[
-      {name:'2026 영암왕인문화축제', tier:1, period:'4.4~4.12(9일)', desc:'문화예술 · 영암왕인박사 유적지 일원 · 1997년 최초개최 · 매년', visitors:'163,706명', budget:'17.6억원 (지방비 17.6억)', org:'영암문화관광재단', contact:'관광과 061-470-2259', storyFit:'원플러스원 관광 인센티브가 "지역순환경제형" 선정사유(지역화폐·지역 내 소비 순환)와 부분적으로 연결 — 지역화폐 연계 프로모션 각도로 기사화 가능'},
-      {name:'월출산 국화축제', tier:2, period:'10.30~11.15(17일)', desc:'자연생태 · 월출산기찬랜드 · 2009년 최초개최 · 매년', visitors:'83,516명', budget:'미확정', org:'영암군', contact:'관광과 061-470-2259', storyFit:null},
-      {name:'마한문화축제', tier:3, period:'10.16~10.17(2일)', desc:'전통역사 · 마한 문화 역사공원 · 2015년 최초개최 · 매년', visitors:'2,000명', budget:'1.5억원 (지방비 1.5억)', org:'영암문화관광재단', contact:'문화예술과 061-470-2294', storyFit:null},
-      {name:'영암무화과축제', tier:3, period:'미정(9월)', desc:'지역특산물 · 삼호읍 일원 · 1997년 최초개최 · 매년', visitors:'미집계', budget:'미확정', org:'영암군', contact:'농업정책과 061-470-2384', storyFit:null}
-    ],
-    festivalBudgetDetail:['왕인문화축제+원플러스원 25억(관광과 사업비 기준, 조사표 축제예산 17.6억과 별도 인센티브 포함)','트로트아카데미 조성 96억','숲속 웰니스 체험시설 17억','마라톤대회 등 20여개 대회 17억','국립 마한역사문화센터 건립 13억','영암 스테이션F 조성 8억','체육인 숙박시설 8억','씨름훈련장 건립 6억','문화재생사업(구 대동공장) 6억','남도음식거리 조성 4억','월출산 아트케이션 라운지 2억','문화예술회관 건립기획 2억'],
-    projects:['그린웨이브 영암: 순환경제·ESC(환경·스포츠·문화)관광거점·농산업디지털전환','국비반영 5대 핵심(1,333억): 안전체험교육장, 어선건조지원센터, 국제바둑연수원, 폐기물처리시설, 도갑사 노후설비','2027~2028 영암 방문의 해 선포 추진'],
-    sources:['매일일보 m-i.kr/news/articleView.html?idxno=1305400','무등뉴스 mdns.co.kr/news/articleView.html?idxno=28722','시대일보(SNS 홍보) sidaeilbo.co.kr/1247877','아시아에이 asiaa.co.kr/news/articleView.html?idxno=237003','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
-  },
-  {
-    id:'donggu', name:'광주 동구', sido:'광주광역시', kind:'자치구', chief:'임택 구청장', chiefNote:'2026.7.1 취임(3선, 민선9기)',
-    evalType:'사회 · 돌봄강화형', evalReason:'원도심의 고령자와 취약계층을 대상으로 생활권 기반 통합돌봄을 실행한 점이 평가됨. 다만 광역 단위 정책과 구분해 확인 필요', runnerUp:'서울 은평구(자치구 단위 양육·돌봄 인프라와 생활밀착형 사업을 차순위 사례로 검토)', evalNote:'광주 동구는 "자원순환형"(광명시 선정) 카테고리에서도 차순위 후보로 함께 거론됨(다회용기·수리수선·재활용품 포인트 보상 등 생활권 자원순환 플랫폼)',
-    total2026: 3038, changePct:null, totalNote:'검색엔진 요약 기준(원문 미대조), 일반회계 2,978억+특별회계 61억',
-    culture2026: null, cultureNote:'분야별 총액 확인불가. 확인된 단일사업: 아시아문화예술 활성화 거점 프로그램 4억(시비 2.5억+구비 1.5억)',
-    promo:{status:'no', text:'"홍보미디어실" 부서 운영, SNS서포터즈 "WITH 동구"(10기) 존재하나 예산 확인불가.', note:'동구문화관광재단 관광마케팅팀도 사업명만 공개, 예산 비공개.'},
-    festivalSurvey:{official:true, count:6, budgetEok:48.6, visitors:1184492, note:'문체부 조사표 기준 6개 축제 합산, 방문객수 전국 조사대상 지자체 중 상위권. 단, 충장축제·버스킹월드컵은 같은 기간·동일 통신데이터 추정치를 공유해 방문객 합산 시 중복 가능성 있음. 축제 자체는 문화관광 성격이 강해 "돌봄강화형" 선정사유와는 결이 달라, 축제 취재보다 원도심 돌봄사업 취재를 병행하는 편이 스토리상 유리.'},
-    festivals:[
-      {name:'제23회 광주 추억의 충장축제', tier:1, period:'10.7~10.11(5일)', desc:'문화예술 · 금남로·충장로·5·18민주광장 등 동구 일원 · 2004년 최초개최 · 매년', visitors:'454,215명 (외국인 1,138명)', budget:'17.5억원 (지방비 17.5억)', org:'광주동구문화관광재단', contact:'지속가능관광과 062-608-4672', storyFit:null},
-      {name:'라온페스타', tier:2, period:'4.4~11.7(7일)', desc:'문화예술 · 전일빌딩245~금남로공원, 충장로1~5가 일원 · 2022년 최초개최 · 매년', visitors:'23,024명', budget:'20.72억원 (국비 10.36억+지방비 10.36억)', org:'광주충장상권상권활성화추진단', contact:'일자리경제과 062-608-2712', storyFit:null},
-      {name:'제5회 광주 버스킹 월드컵', tier:2, period:'10.7~10.11(5일)', desc:'문화예술 · 5·18민주광장, ACC 등 동구일원 · 2022년 최초개최 · 매년', visitors:'454,215명 (외국인 1,138명, 충장축제와 방문객 수치 중복 가능)', budget:'2.0억원 (지방비 2.0억)', org:'광주동구문화관광재단', contact:'축제사업팀 062-228-9811', storyFit:'충장축제와 같은 기간·장소에서 열려 두 축제를 묶은 "충장 페스티벌 위크" 패키지 제안이 가능'},
-      {name:"2026년 금남로 차 없는 거리 '걷자잉'", tier:2, period:'4.4~11.7(7일)', desc:'주민화합 · 전일빌딩245~금남로공원 일대 · 2025년 최초개최 · 일회성(월1회)', visitors:'192,990명', budget:'2.55억원 (지방비 2.55억)', org:'동구청 보행교통정책과', contact:'보행교통정책과 062-608-2609', storyFit:null},
-      {name:'국가유산 야행', tier:3, period:'4.24~4.25(2일)', desc:'전통역사 · 5·18민주광장 일원 · 2017년 최초개최 · 매년', visitors:'30,048명', budget:'3.65억원 (국비 1.46억+지방비 0.66억+기타 1.53억)', org:'동구청 문화예술체육과', contact:'문화예술체육과 062-608-2403', storyFit:null},
-      {name:'제4회 동구 무등산 인문축제', tier:3, period:'6.13~6.14(2일)', desc:'문화예술 · 무등산증심사지구 일원 · 2023년 최초개최 · 매년', visitors:'30,000명', budget:'2.18억원 (지방비 2.18억)', org:'동구청 인문도시정책과', contact:'인문도시정책과 062-608-2173', storyFit:null}
-    ],
-    projects:['(신임) 6대분야 60개 공약: 생활안전도시·미래산업경제도시·문화관광도시·평생돌봄도시·친환경생태도시·인문도시','국립현대미술관 광주관 유치, 충장로 관광벨트 조성','동명동-충장로 MZ 문화특구, 동명동 커피축제 전국화','AI밸리 조성, 동구랑페이(지역화폐) 확대'],
-    sources:['광주 동구 재정현황 app.donggu.kr/menu.es?mid=a10410010100','현장뉴스(임택 구청장 3선) fieldnews.co.kr/news/articleView.html?idxno=227309','글로벌경제신문 getnews.co.kr/news/articleView.html?idxno=872588','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
-  },
-  {
-    id:'yecheon', name:'예천군', sido:'경상북도', kind:'군', chief:'안병윤 군수', chiefNote:'2026.7.1 취임(민선9기, 前 김학동 군수 정책 계승 표명)',
-    evalType:'사회 · 생활안정형', evalReason:'신도시 형성 과정에서 부족했던 출산·돌봄·이동 인프라를 공공산후조리원과 공영 e자전거 등을 통해 보완한 점이 평가됨', runnerUp:null,
-    total2026: 7075, changePct:1.8, totalNote:'2026 당초(+1.8%), 일반회계 6,427억+특별회계 647억. 2026 제1회 추경 후 7,727억(+9.22%)',
-    culture2026: 492, cultureNote:'문화·관광 분야(당초예산 기준, 7.7%)',
-    promo:{status:'no', text:'"홍보비/공보비" 단일항목 확인불가.', note:'"예천 홍보영상·숏폼 공모전" 등 콘텐츠 사업 확인되나 예산 비공개. 군의회 심의 시 인구정책 안내책자·홍보물 제작비 전액 삭감 사례 있음. 유사규모 군단위 관행상 3~10억원 내외 추정(확정 아님).'},
-    festivalSurvey:{official:true, count:9, budgetEok:16.5, visitors:529371, note:'문체부 조사표 기준 9개 축제로 7개 지자체 중 축제 건수는 최다지만 건당 예산은 소규모. 활축제·농산물축제(같은 기간·장소, 방문객수 공유)가 예산 비중 가장 큼.'},
-    festivals:[
-      {name:'활축제', tier:1, period:'10.30~11.1(3일)', desc:'문화예술 · 한천체육공원 일원 · 2014년 최초개최 · 매년', visitors:'178,287명', budget:'6.0억원 (국비 2.0억+지방비 4.0억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:'군의회 심의에서 예산이 직접 삭감된(8억→6억) 사례 — "삭감된 예산을 보완하는 홍보 파트너"로 제안하기 가장 설득력 있는 축제'},
-      {name:'농산물축제', tier:1, period:'10.30~11.1(3일)', desc:'지역특산물 · 한천체육공원 일원 · 1998년 최초개최 · 매년', visitors:'178,287명 (활축제와 동시 개최, 방문객수 공유)', budget:'3.0억원 (지방비 3.0억)', org:'예천농산물축제추진위원회', contact:'농정과 054-650-6271', storyFit:'활축제와 동시개최 — 두 축제 묶음 패키지 제안 가능'},
-      {name:'삼강나루주막축제', tier:2, period:'9.25~9.27(3일)', desc:'문화예술 · 삼강문화단지 일원 · 2018년 최초개최 · 매년', visitors:'54,678명', budget:'2.1억원 (지방비 2.1억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:null},
-      {name:'회룡포 봄꽃축제', tier:2, period:'4.25~4.26(2일)', desc:'자연생태 · 회룡포 일원 · 2023년 최초개최 · 매년', visitors:'80,000명', budget:'0.5억원 (지방비 0.5억)', org:'예천군 문화관광과', contact:'문화관광과 054-650-6391', storyFit:'예산 0.5억원 대비 방문객 8만명으로 7개 지자체 축제 중 예산 대비 방문객 효율이 가장 높음 — "가성비" 소구 포인트'},
-      {name:'용궁순대축제', tier:2, period:'4.25~4.26(2일)', desc:'지역특산물 · 용궁면 전통시장 일원 · 2012년 최초개최 · 매년', visitors:'15,000명', budget:'2.0억원 (지방비 2.0억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:null},
-      {name:'여름방학 곤충페스티벌', tier:3, period:'8.14~8.17(4일)', desc:'자연생태 · 곤충생태원 일원 · 2007년 최초개최 · 매년', visitors:'6,393명', budget:'1.5억원 (지방비 1.5억)', org:'예천군', contact:'곤충연구소 054-650-6467', storyFit:null},
-      {name:'금당야행', tier:3, period:'5.8~5.9(2일)', desc:'주민화합 · 금당실마을 일원 · 2019년 최초개최 · 매년', visitors:'11,765명', budget:'0.6억원 (국비 0.18억+지방비 0.42억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:null},
-      {name:'어린이날 행사', tier:3, period:'5.3~5.5(3일)', desc:'주민화합 · 곤충생태원 일원 · 2007년 최초개최 · 매년', visitors:'4,961명', budget:'0.5억원 (지방비 0.5억)', org:'예천군', contact:'곤충연구소 054-650-6467', storyFit:'"생활안정형" 선정사유(출산·돌봄 인프라 보완)와 가장 직접 연결되는 축제 — 가족·육아 콘텐츠 소구에 적합'},
-      {name:'예천치맥페스티벌', tier:3, period:'7.18~7.25(8일)', desc:'주민화합 · 경북도청 신도시 일원 · 2026년 최초개최 · 최초개최', visitors:'최초 개최', budget:'0.3억원 (지방비 0.3억)', org:'예천문화관광재단', contact:'문화관광과 054-650-6391', storyFit:'2026년 신규 축제 — 신도시(생활안정형 무대) 첫 개최라 초기부터 홍보 파트너로 결합할 여지가 큼'}
-    ],
-    festivalBudgetDetail:['삼강문화단지 관광자원화 40억','예천박물관 수장고 신축 28억','도민체전 개최·시설개보수 30억','회룡포 정원마을 조성 13억','경북도민 생활체육대축전 12억','양궁훈련센터 건립 15억','예천사랑상품권 발행비 2.15억(추경)'],
-    projects:['성장하는 행복도시 예천: 성장·행복·명품교육·청년희망·활력 5대분야','도청신도시 KT클라우드 데이터센터·지식산업센터 연계 산단','지역특화 임대형 스마트팜(100억), 곤충양잠산업 거점단지(72억)','통합돌봄 클러스터(40억), 공공산후조리원(15억)','경북도민체전 공동개최, 남산공원 미디어아트, 개심사지 오층석탑(국보) 역사관광 브랜드화'],
-    sources:['경북일보 kyongbuk.co.kr/news/articleView.html?idxno=4057628','경북일보(확정·삭감) kyongbuk.co.kr/news/articleView.html?idxno=4059990','예천연합뉴스 y-cnews.com/news/articleView.html?idxno=23945','매일신문(취임) imaeil.com/page/view/2026070113374143836','문화체육관광부 「2026년 지역축제 개최 계획 현황(공개용)」 조사표(사용자 제공)']
-  }
-];
-
-// ---------- render helpers ----------
-const fmt = n => n===null||n===undefined ? '확인불가' : n.toLocaleString('ko-KR')+'억원';
-const pct = (a,b) => (a===null||b===null||!b) ? '-' : (a/b*100).toFixed(1)+'%';
-
-function renderOverviewTable(){
-  // 예산 총괄비교를 표 대신 인포그래픽 카드로 표시
-  const cultureValues = DATA.map(d=>d.culture2026).filter(v=>v!==null);
-  const maxCulturePct = Math.max(...DATA.filter(d=>d.culture2026!==null).map(d=>d.culture2026/d.total2026*100));
-
-  document.getElementById('budgetCards').innerHTML = DATA.map(d=>{
-    const changeHtml = d.changePct===null || d.changePct===undefined
-      ? `<span class="bc-change na">전년比 확인불가</span>`
-      : `<span class="bc-change up">▲ ${d.changePct}%</span>`;
-
-    const cultureHtml = d.culture2026===null
-      ? `<div class="budget-culture"><div class="bc-label">문화·관광 예산(체육 제외)</div><div class="bc-culture-row"><div class="bc-culture-value" style="color:var(--sub);">확인불가</div></div><div class="bc-note">${d.cultureNote}</div></div>`
-      : (()=>{
-          const ratio = d.culture2026/d.total2026*100;
-          const barPct = Math.min((ratio/maxCulturePct*100), 100);
-          return `<div class="budget-culture">
-            <div class="bc-label">문화·관광 예산(체육 제외) · 전체예산 대비 비중</div>
-            <div class="bc-culture-row">
-              <div class="bc-culture-value">${fmt(d.culture2026)}</div>
-              <div class="bc-culture-track"><div class="bc-culture-fill" style="width:${barPct.toFixed(1)}%;"></div></div>
-              <div class="bc-culture-pct">${ratio.toFixed(1)}%</div>
-            </div>
-            <div class="bc-note">${d.cultureNote}</div>
-          </div>`;
-        })();
-
-    return `
-    <div class="budget-card">
-      <div class="bc-top">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ㅎ</div>
         <div>
-          <div class="bc-name">${d.name}</div>
-          <div class="bc-meta">${d.sido} · ${d.chief}</div>
+          <h1>한겨레지역회복력<br>영업 포인트</h1>
+          <span>Sales intelligence prototype</span>
         </div>
-        <span class="bc-kind">${d.kind}</span>
       </div>
-      <div class="budget-stat-main">
-        <div class="bc-label">2026년도 총예산</div>
-        <div class="bc-value">${fmt(d.total2026)}${changeHtml}</div>
-        <div class="bc-note">${d.totalNote}</div>
+
+      <nav class="nav" aria-label="주요 화면">
+        <button class="active" data-view="dashboard">⌘ 후보 대시보드</button>
+        <button data-view="pipeline">▣ 영업 액션 보드</button>
+        <button data-view="network">◎ 관계망 설계</button>
+        <button data-view="brief">✎ 제안 브리프</button>
+      </nav>
+
+      <div class="side-block">
+        <h2>판단 기준</h2>
+        <div class="legend">
+          <div><span class="dot" style="background:#27745f"></span>정책 적합도</div>
+          <div><span class="dot" style="background:#2e638c"></span>성과 검증도</div>
+          <div><span class="dot" style="background:#a36a13"></span>기사화 가능성</div>
+          <div><span class="dot" style="background:#b34848"></span>리스크 관리</div>
+        </div>
       </div>
-      ${cultureHtml}
-    </div>`;
-  }).join('');
-}
 
-// 순수 CSS/JS 막대그래프 — 외부 CDN(Chart.js) 의존성 제거로 오프라인/네트워크 제한 환경에서도 항상 렌더링됨
-function renderBarList(containerId, items, color){
-  const nums = items.map(i=>i.value).filter(v=>typeof v==='number' && isFinite(v));
-  const max = nums.length ? Math.max(...nums) : 1;
-  document.getElementById(containerId).innerHTML = items.map(it=>{
-    const v = typeof it.value === 'number' ? it.value : 0;
-    const widthPct = max>0 ? Math.max((v/max*100),0) : 0;
-    return `<div class="barchart-row">
-      <div class="barchart-label">${it.label}</div>
-      <div class="barchart-track"><div class="barchart-fill" style="width:${widthPct.toFixed(1)}%;background:${color};"></div></div>
-      <div class="barchart-value">${it.valueLabel}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderCharts(){
-  const sortedTotal = [...DATA].sort((a,b)=>b.total2026-a.total2026);
-  renderBarList('rankTotal', sortedTotal.map(d=>({label:d.name, value:d.total2026, valueLabel: d.total2026.toLocaleString('ko-KR')+'억원'})), '#c0392b');
-
-  const sortedCulture = [...DATA].filter(d=>d.culture2026!==null).sort((a,b)=>b.culture2026-a.culture2026);
-  renderBarList('rankCulture', sortedCulture.map(d=>({label:d.name, value:d.culture2026, valueLabel: d.culture2026.toLocaleString('ko-KR')+'억원 ('+pct(d.culture2026,d.total2026)+')'})), '#1f6f5c');
-}
-
-function renderPromoCards(){
-  document.getElementById('promoCards').innerHTML = DATA.map(d=>`
-    <div class="card">
-      <h3>${d.name} <span class="tag no" style="margin-left:6px;">홍보비 확인불가</span></h3>
-      <div class="muni-meta">${d.sido} · ${d.chief}</div>
-      <div style="font-size:13px;">${d.promo.text}</div>
-      <div style="font-size:12px;color:var(--sub);margin-top:8px;">${d.promo.note}</div>
-      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
-      <div class="src-box">${d.sources.map(s=>`· ${s}`).join('<br>')}</div>
-    </div>`).join('');
-}
-
-let currentMuniId = DATA[0].id;
-
-function selectMuni(id){
-  currentMuniId = id;
-  renderMuniSelector();
-  renderFestivalDetail();
-}
-
-function renderMuniSelector(){
-  document.getElementById('muniSelector').innerHTML = DATA.map(d=>{
-    const fs = d.festivalSurvey || {};
-    const sub = fs.official ? `${d.evalType} · ${fs.count}건 · ${fs.budgetEok}억원` : `${d.evalType} · 공식자료 없음`;
-    return `<button type="button" class="muni-chip ${d.id===currentMuniId?'active':''} ${fs.official?'':'no-data'}" onclick="selectMuni('${d.id}')">
-      ${d.name}<span class="chip-sub">${sub}</span>
-    </button>`;
-  }).join('');
-}
-
-const TIER_LABEL = {1:'🥇 1순위 · 최우선 검토', 2:'🥈 2순위 · 우선검토', 3:'🥉 참고 · 보조 카드'};
-
-function renderFestivalDetail(){
-  const d = DATA.find(x=>x.id===currentMuniId);
-  const fs = d.festivalSurvey || {};
-  const badge = fs.official
-    ? `<span class="tag ok">공식조사 ${fs.count}건 · 합산 ${fs.budgetEok}억원 · 방문객 ${fs.visitors.toLocaleString('ko-KR')}명</span>`
-    : `<span class="tag no">공식조사 미제출 — 언론보도 기반 추정</span>`;
-
-  const evalBox = `
-    <div class="eval-box">
-      <span class="eval-tag">${d.evalType}</span>한겨레 지역회복력 평가 우선검토 후보 선정 이유: ${d.evalReason}
-      ${d.runnerUp ? `<span class="eval-runnerup">차순위 지자체: ${d.runnerUp}</span>` : ''}
-      ${d.evalNote ? `<span class="eval-runnerup">${d.evalNote}</span>` : ''}
-    </div>`;
-
-  const sortedFestivals = [...d.festivals].sort((a,b)=>(a.tier||2)-(b.tier||2));
-
-  const cards = sortedFestivals.map(f=>{
-    const tierClass = f.tier===1 ? 't1' : f.tier===3 ? 't3' : 't2';
-    return `
-    <div class="fest-card">
-      <div class="tier-badge ${tierClass}">${TIER_LABEL[f.tier||2]}</div>
-      <div class="fname">${f.name}</div>
-      <div class="fdesc">${f.desc}</div>
-      <div class="fest-stats">
-        <div class="stat"><div class="stat-label">📅 개최시기</div><div class="stat-value">${f.period}</div></div>
-        <div class="stat"><div class="stat-label">💰 예산</div><div class="stat-value">${f.budget}</div></div>
-        <div class="stat"><div class="stat-label">👥 방문객</div><div class="stat-value">${f.visitors}</div></div>
+      <div class="side-block">
+        <h2>정보 원칙</h2>
+        <div class="legend">
+          <div>공개 자료와 공식 관계만 기록</div>
+          <div>계획·협약·성과를 분리</div>
+          <div>영업 메시지는 정책 의제로 구성</div>
+        </div>
       </div>
-      ${f.contact ? `<div class="fest-contact">담당: <b>${f.org||''}</b> · ${f.contact}</div>` : ''}
-      ${f.storyFit ? `<div class="story-note">🔗 <b>평가 스토리 연계:</b> ${f.storyFit}</div>` : ''}
-    </div>`;
-  }).join('');
+    </aside>
 
-  document.getElementById('festivalDetail').innerHTML = `
-    <div class="fest-detail-head">
-      <h3>${d.name} 축제 현황 ${badge}</h3>
-      <div class="muni-meta">${d.sido} · 문화관광 예산 ${fmt(d.culture2026)}${fs.note ? ' · '+fs.note : ''}</div>
-    </div>
-    ${evalBox}
-    <div class="fest-grid">${cards}</div>
-    ${d.festivalBudgetDetail ? `<div class="card" style="margin-top:20px;"><h3>기타 관광인프라·행사 예산 항목(축제 외)</h3><ul class="plain">${d.festivalBudgetDetail.map(x=>`<li>${x}</li>`).join('')}</ul></div>` : ''}
-    <div class="card" style="margin-top:20px;">
-      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
-      <div class="src-box">${d.sources.map(s=>`· ${s}`).join('<br>')}</div>
-    </div>
-  `;
-}
+    <main class="main">
+      <section id="dashboard" class="view">
+        <div class="topbar">
+          <div>
+            <h2>영역별 후보 지자체 평가</h2>
+            <p>처음 보고서의 경제·환경·사회 영역 구조를 기준으로 후보 지자체, 검토 유형, 평가 기준, 영업 포인트를 나누어 봅니다.</p>
+          </div>
+          <div class="actions">
+            <button class="ghost-btn" id="resetFilters">초기화</button>
+            <button class="primary-btn" id="printDetail">인쇄</button>
+          </div>
+        </div>
 
-function renderFestivalChart(){
-  const withData = DATA.filter(d=>d.festivalSurvey && d.festivalSurvey.official)
-    .sort((a,b)=>b.festivalSurvey.budgetEok - a.festivalSurvey.budgetEok);
-  renderBarList('rankFestivalBudget', withData.map(d=>({label:d.name, value:d.festivalSurvey.budgetEok, valueLabel:d.festivalSurvey.budgetEok.toLocaleString('ko-KR')+'억원 ('+d.festivalSurvey.count+'건)'})), '#c0392b');
+        <div class="area-cards" id="areaCards"></div>
+        <div class="area-overview" id="areaOverview"></div>
 
-  const withVisitors = [...withData].sort((a,b)=>b.festivalSurvey.visitors - a.festivalSurvey.visitors);
-  renderBarList('rankFestivalVisitors', withVisitors.map(d=>({label:d.name, value:d.festivalSurvey.visitors, valueLabel:d.festivalSurvey.visitors.toLocaleString('ko-KR')+'명'})), '#1f6f5c');
-}
+        <div class="stats" id="stats"></div>
 
-function renderProjectCards(){
-  document.getElementById('projectCards').innerHTML = DATA.map(d=>`
-    <div class="card">
-      <h3>${d.name}</h3>
-      <div class="muni-meta">${d.chief} — ${d.chiefNote}</div>
-      <ul class="plain">${d.projects.map(p=>`<li>${p}</li>`).join('')}</ul>
-      <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
-      <div class="src-box">${d.sources.map(s=>`· ${s}`).join('<br>')}</div>
-    </div>`).join('');
-}
+        <div class="filters">
+          <div class="field">
+            <label for="search">검색</label>
+            <input id="search" placeholder="지자체, 유형, 정책 키워드">
+          </div>
+          <div class="field">
+            <label for="areaFilter">영역</label>
+            <select id="areaFilter"></select>
+          </div>
+          <div class="field">
+            <label for="priorityFilter">우선도</label>
+            <select id="priorityFilter"></select>
+          </div>
+          <div class="field">
+            <label for="stageFilter">성과 단계</label>
+            <select id="stageFilter"></select>
+          </div>
+          <div class="field">
+            <label for="riskFilter">리스크</label>
+            <select id="riskFilter"></select>
+          </div>
+        </div>
 
-function renderRankAndPitch(){
-  const ranked = DATA.filter(d=>d.culture2026!==null && d.total2026).map(d=>({name:d.name, ratio: d.culture2026/d.total2026*100})).sort((a,b)=>b.ratio-a.ratio);
-  renderBarList('rankBox', ranked.map(r=>({label:r.name, value:r.ratio, valueLabel:r.ratio.toFixed(2)+'%'})), '#1f6f5c');
-  document.getElementById('rankBox').insertAdjacentHTML('beforeend', `<div style="font-size:13.5px;color:var(--sub);margin-top:8px;">※ 광명시·광주 동구는 2026년 문화관광 총액 확인불가로 순위에서 제외</div>`);
+        <div class="layout">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>후보 목록</h3>
+              <span class="sub" id="resultCount"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>지자체</th>
+                    <th>유형</th>
+                    <th>우선도</th>
+                    <th>점수</th>
+                    <th>핵심 설득 포인트</th>
+                    <th>리스크</th>
+                  </tr>
+                </thead>
+                <tbody id="candidateRows"></tbody>
+              </table>
+            </div>
+          </section>
 
-  const pitchText = {
-    suwon:'관광객 1,500만 목표 "수원 방문의 해"를 선포했지만 주관부서(관광과) 예산 증액이 미미(+4억)하다는 점이 지역언론에 이미 보도됨 — "선언은 컸지만 실행예산은 부족" 프레임으로 기사+광고 패키지 제안.',
-    taebaek:'역대 최대 예산(+20%)에 폐광지역 대전환 등 대형 국비사업이 몰려있어 지역 이미지 쇄신 홍보 수요가 큼. 눈축제 등 관광 브랜드는 강하나 온라인 홍보 예산 규모는 작아 보임.',
-    gwangmyeong:'일반회계 최초 1조 돌파, K-아레나·테크노밸리 등 대형 개발사업 다수 — 산업단지 분양·투자유치 홍보 수요와 연계한 패키지 제안 가능.',
-    seongdong:'2026.7 신임 구청장 취임 초기로 구정 홍보 수요가 가장 높은 타이밍. 성수동 브랜드 파워를 활용한 콘텐츠 협업 제안 유효.',
-    yeongam:'문화관광 비중(6.2%)이 상대적으로 높고 왕인문화축제 등 구체적 예산이 확인된 몇 안 되는 지자체 — 2027~2028 "영암 방문의 해" 선포 예정으로 사전 홍보 파트너십 제안 시의성 높음.',
-    donggu:'2026.7 임택 구청장 3선 취임, 문화관광도시 공약 다수(국립현대미술관 유치 등) — 예산 투명성이 가장 낮아(총액도 원문 미대조) 정보공개청구 선행 후 접근 권장.',
-    yecheon:'축제예산이 의회에서 직접 삭감된 사례(활축제 8억→6억)가 확인되는 유일한 지자체 — "예산 삭감에도 효과적인 홍보 대안"이라는 메시지가 가장 설득력 있게 먹힐 곳.'
-  };
-  document.getElementById('pitchCards').innerHTML = DATA.map(d=>`
-    <div class="card">
-      <h3>${d.name}</h3>
-      <div class="muni-meta">${d.sido} · 총예산 ${fmt(d.total2026)} · 문화관광 ${fmt(d.culture2026)}(${pct(d.culture2026,d.total2026)})</div>
-      <div class="pitch">${pitchText[d.id]}</div>
-    </div>`).join('');
-}
+          <section class="panel detail" id="detailPanel"></section>
+        </div>
+      </section>
 
-// ---------- tabs ----------
-document.querySelectorAll('#tabbar button').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('#tabbar button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
-    document.getElementById(btn.dataset.tab).classList.add('active');
-  });
-});
+      <section id="pipeline" class="view hidden">
+        <div class="topbar">
+          <div>
+            <h2>영역별 영업 액션 보드</h2>
+            <p>경제·환경·사회 영역별로 후보를 나누고, 각 카드에서 단체장 프로필과 정책·공약의 평가 적용 포인트를 바로 확인합니다.</p>
+          </div>
+        </div>
+        <div class="area-tabs" id="pipelineAreaTabs"></div>
+        <div class="pipeline" id="pipelineBoard"></div>
+      </section>
 
-renderOverviewTable();
-renderCharts();
-renderPromoCards();
-renderMuniSelector();
-renderFestivalDetail();
-renderFestivalChart();
-renderProjectCards();
-renderRankAndPitch();
-</script>
+      <section id="network" class="view hidden">
+        <div class="topbar">
+          <div>
+            <h2>관계망 설계 원칙</h2>
+            <p>사적 친분 추정이 아니라 공개적으로 확인 가능한 공적 관계, 정책 네트워크, 내부 접점을 영업 경로로 정리합니다.</p>
+          </div>
+        </div>
+        <div class="network-grid" id="networkCards"></div>
+      </section>
+
+      <section id="brief" class="view hidden">
+        <div class="topbar">
+          <div>
+            <h2>제안 브리프 생성</h2>
+            <p>선택한 지자체 기준으로 내부 공유용 1페이지 브리프 초안을 만듭니다.</p>
+          </div>
+          <div class="actions">
+            <button class="ghost-btn" id="copyBrief">복사</button>
+            <button class="primary-btn" id="refreshBrief">다시 생성</button>
+          </div>
+        </div>
+        <div class="brief">
+          <h3 id="briefTitle"></h3>
+          <textarea id="briefText" spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const candidates = [
+      {
+        id: "seongdong",
+        name: "서울특별시 성동구",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["경제", "사회"],
+        types: ["혁신경제형", "돌봄강화형"],
+        priority: "높음",
+        stage: "성과 확인",
+        score: 88,
+        thesis: "성수 기반 혁신경제와 도시형 통합돌봄 실행체계를 함께 가진 고우선 후보.",
+        pitch: "성수 진흥지구, 소셜벤처, 타운매니지먼트, 통합돌봄국을 묶어 산업전환과 생활 안전망을 동시에 보여줄 수 있습니다.",
+        policies: ["성수 진흥지구 확대", "소셜벤처 허브", "성수 타운매니지먼트", "통합돌봄국", "낙상방지 홈케어", "성동 케어팜"],
+        evidence: ["성수 진흥지구 확대 추진", "타운매니지먼트 조례 제정 보도", "통합돌봄 수혜자 만족도 96.7%", "보건복지부 지역복지평가 대상"],
+        risks: ["젠트리피케이션", "기존 제조업 밀려남", "조직개편 대비 실제 서비스 변화 원자료 필요"],
+        ask: ["성수동 기존 제조업체 환류 자료", "통합돌봄국 신설 전후 예산·인력·서비스 실적", "타운매니지먼트 참여 주체 명단"],
+        action: "내부 연결 탐색",
+        relation: "성수 산업·소셜벤처·복지 담당 기자 접점 확인"
+      },
+      {
+        id: "yeongam",
+        name: "전라남도 영암군",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["경제", "사회"],
+        types: ["순환경제형", "돌봄강화형"],
+        priority: "높음",
+        stage: "성과 일부 확인",
+        score: 86,
+        thesis: "지역순환경제와 농촌형 통합돌봄을 동시에 가진 군 단위 전략 후보.",
+        pitch: "조례, 전담조직, 기금, 월출페이, 공공조달, 통합돌봄추진단을 연결해 농촌 회복력 모델로 제안할 수 있습니다.",
+        policies: ["지역순환경제 기본 조례", "지역순환경제과", "월출페이", "천사펀드", "영암 올케어", "중간집", "기찬밥상·기찬빨래방"],
+        evidence: ["통합형 지역순환경제 조례 제정", "월출페이 운영", "통합사례관리사 3명에서 9명 증원", "노인일자리 2024년 2083명에서 2025년 2339명"],
+        risks: ["자가보고 수치 검증 필요", "월출페이 순환거래량 확인 필요", "HD현대삼호 재원 구조 지속 가능성"],
+        ask: ["월출페이 가맹점 간 결제액", "기금 집행 실적", "중간집 실제 이용 실적", "통합돌봄 대상자 변화 자료"],
+        action: "자료 보강",
+        relation: "전남 지역, 조선업, 농촌복지 담당 내부 접점 확인"
+      },
+      {
+        id: "gwangju-dong",
+        name: "광주광역시 동구",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["환경", "사회"],
+        types: ["자원순환형", "돌봄강화형"],
+        priority: "높음",
+        stage: "성과 확인",
+        score: 84,
+        thesis: "생활권 자원순환과 원도심 취약층 통합돌봄을 함께 설명할 수 있는 현장형 후보.",
+        pitch: "센터, 다회용기, 수리수선, 재활용포인트와 들랑날랑커뮤니티센터를 묶어 생활권 회복력 사례로 제안할 수 있습니다.",
+        policies: ["친환경자원순환센터", "다회용기 지원", "수리수선", "동구라미 온", "들랑날랑커뮤니티센터", "마을복지.zip"],
+        evidence: ["다회용기 9만9000개 사용", "수리수선 229회 1779명", "2023년 통합돌봄 서비스 4만6546건", "통합돌봄사업비 13억6200만원"],
+        risks: ["광역 통합돌봄과 구 자체성과 구분 필요", "성과 수치 독립 원출처 확인 필요"],
+        ask: ["센터 이용자 반복률", "다회용기 회수율", "동구 자체 통합돌봄 성과", "마을복지.zip 참여자 자료"],
+        action: "접촉 준비",
+        relation: "광주 지역 취재망과 복지·환경 담당 접점 확인"
+      },
+      {
+        id: "gwangmyeong",
+        name: "경기도 광명시",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["환경"],
+        types: ["자원순환형", "탄소중립형"],
+        priority: "높음",
+        stage: "성과 확인",
+        score: 83,
+        thesis: "생활폐기물 처리구조 혁신과 탄소중립 제도화를 함께 가진 강한 환경 후보.",
+        pitch: "대형폐기물 재활용률 개선, 폐가전 전량 재활용, 온실가스감축인지예산제와 기후의병 플랫폼을 연결할 수 있습니다.",
+        policies: ["대형생활폐기물 전문선별화", "폐가전 맞춤형 무상수거", "커피박 수거", "온실가스감축인지예산제", "기후의병 탄소저금통"],
+        evidence: ["대형폐기물 재활용률 41.24%에서 77.16%", "폐가전 385t 전량 재활용", "기후의병 누적 회원 1만6400명", "누적 실천 126만 건"],
+        risks: ["지난해 대상 수상지역 고려", "배출권 초과구매 이슈", "기후의병 감축량은 도시 전체 대비 작음"],
+        ask: ["재활용률 원자료", "폐기물 처리비 변화", "온실가스감축인지예산 실제 반영 사례", "배출권 구매 사유"],
+        action: "검토 필요",
+        relation: "환경·지방재정 담당 기자 접점 확인"
+      },
+      {
+        id: "taebaek",
+        name: "강원도 태백시",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["환경"],
+        types: ["탄소중립형"],
+        priority: "높음",
+        stage: "성과 확인",
+        score: 82,
+        thesis: "폐광지역의 정의로운 전환을 주민참여형 재생에너지 수익공유로 설명할 수 있는 후보.",
+        pitch: "가덕산풍력 배당, 바람연금, 폐광지역 산업전환을 연결하면 지역회복력 평가의 상징성이 큽니다.",
+        policies: ["가덕산풍력발전단지", "주민참여형 바람연금", "청정메탄올 추진", "CCU 연구과제", "GGGI 협력"],
+        evidence: ["가덕산풍력 배당금 약 28억7874만 원 예정", "1단계 출자 대비 약 14% 수익률", "연간 20억 원대 배당 유지"],
+        risks: ["청정메탄올은 계획 단계", "CCU·GGGI는 협약 또는 선정 단계", "절대 규모보다 지역 특성 대비 의미로 설명 필요"],
+        ask: ["배당금 사용처", "주민 투자자 수", "에너지 취약계층 지원 실적", "풍력 수용성 갈등 자료"],
+        action: "접촉 준비",
+        relation: "강원·에너지전환·노동전환 취재망 확인"
+      },
+      {
+        id: "namwon",
+        name: "전북특별자치도 남원시",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["사회", "환경"],
+        types: ["생활안정형", "탄소중립형"],
+        priority: "중간",
+        stage: "수요 확인",
+        score: 74,
+        thesis: "청년주거 수요와 생태·문화 기반 생활실천형 탄소중립을 가진 보완 후보.",
+        pitch: "피움하우스의 강한 수요를 청년 정착 프레임으로 제안하되, 탄소중립은 감축성과보다 생태·문화·시민실천으로 다뤄야 합니다.",
+        policies: ["피움하우스", "글로컬 이음하우스", "마을만들기", "요천생태습지공원", "탄소제로 새활용축제", "김병종미술관 굿즈"],
+        evidence: ["피움하우스 1호점 36대1 경쟁률", "3호점 약 3대1 경쟁률", "기후대응 도시숲 25억 원 추진", "문화상품 10종 개발"],
+        risks: ["경쟁률은 수요 지표일 뿐 정착성과 아님", "정량 감축 성과 약함", "바람길숲은 계획 단계"],
+        ask: ["입주 후 정착률", "일자리·창업 연계 실적", "새활용축제 참여자 수", "폐자원 회수량"],
+        action: "자료 보강",
+        relation: "전북·청년주거·문화도시 관련 접점 확인"
+      },
+      {
+        id: "yangcheon",
+        name: "서울특별시 양천구",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["사회"],
+        types: ["생활안정형"],
+        priority: "중간",
+        stage: "성과 일부 확인",
+        score: 72,
+        thesis: "야간 보육 공백, 청년정책, 정서 안정 사업을 묶은 생애주기 생활안정 후보.",
+        pitch: "대표 서사를 밤샘 긴급돌봄 중심으로 좁히고 청년예산공시제와 반려식물 사업을 보조 소재로 쓰는 편이 안전합니다.",
+        policies: ["양천형 밤샘 긴급돌봄", "청년정책 경진대회", "청년예산공시제", "반려식물 동행 프로젝트"],
+        evidence: ["긴급돌봄 어린이집 27개소", "청년정책 우수 제안 3건 신규사업 반영", "반려식물 1만8902명 참여"],
+        risks: ["사업 간 연결성이 약하면 산발적 우수사업으로 보임", "반려식물 정서 안정 효과 측정 필요"],
+        ask: ["밤샘돌봄 이용 실적", "청년예산공시제 항목", "반려식물 사후관리 자료"],
+        action: "검토 필요",
+        relation: "서울 생활정책·보육 담당 접점 확인"
+      },
+      {
+        id: "chuncheon",
+        name: "강원도 춘천시",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["환경"],
+        types: ["탄소중립형"],
+        priority: "중간",
+        stage: "성과 일부 확인",
+        score: 71,
+        thesis: "큰 상징 사업보다 탄소중립 실행 기반을 꾸준히 구축한 도시 후보.",
+        pitch: "탄소중립지원센터, 재생에너지 보급, 시민 실천사업을 행정 실행체계 구축형으로 제안할 수 있습니다.",
+        policies: ["탄소중립지원센터", "재생에너지 보급", "주민수익형 태양광", "수소 교통복합기지", "소양에너지페이"],
+        evidence: ["솔라리그 2년 연속 최우수상", "태양광 1만6177kW 보급", "탄소중립 녹색성장 기본계획 수립"],
+        risks: ["개별 사업별 온실가스 감축량 약함", "일부 수소·ESS 사업은 구축 중 또는 계획 단계"],
+        ask: ["사업별 감축량", "센터 연구과제 성과", "재생에너지 주민수익 구조", "전기저금통 참여 실적"],
+        action: "검토 필요",
+        relation: "강원·탄소중립 담당 접점 확인"
+      },
+      {
+        id: "samcheok",
+        name: "강원도 삼척시",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["사회"],
+        types: ["생활안정형"],
+        priority: "중간",
+        stage: "성과 확인",
+        score: 70,
+        thesis: "인구감소 소도시의 이동권과 정착지원을 생활안정 의제로 제안할 수 있는 후보.",
+        pitch: "어르신 버스 무료이용 실적을 중심으로 이동권 보장과 귀농귀촌 정착지원의 연결을 제안합니다.",
+        policies: ["만 65세 이상 버스비 무료", "오랍드리버스", "귀농인의 집", "여성 1인가구 안심패키지"],
+        evidence: ["2025년 어르신 버스 이용 39만8376건", "이용금액 약 6억7800만원", "귀농귀촌 사업비 5년간 45억6700만원"],
+        risks: ["귀농 정착률 확인 필요", "여성안심패키지 대표성 약함", "실인원과 읍면별 편차 확인 필요"],
+        ask: ["버스 이용 실인원", "읍면별 이용 편차", "귀농인의 집 입주 후 정착률"],
+        action: "자료 보강",
+        relation: "강원 지역·교통복지 담당 접점 확인"
+      },
+      {
+        id: "eunpyeong",
+        name: "서울특별시 은평구",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["환경", "사회"],
+        types: ["자원순환형", "돌봄강화형"],
+        priority: "낮음",
+        stage: "성과 일부 확인",
+        score: 62,
+        thesis: "아이맘 브랜드와 분리배출 사각지대 발굴은 유효하지만 분쟁 리스크와 유형 적합성 보완이 필요.",
+        pitch: "아이맘 택시·상담소·놀이터는 양육친화형으로, 폐비닐·커피박은 생활폐자원 포착 프레임으로 제한해 제안합니다.",
+        policies: ["아이맘 택시", "아이맘 상담소", "아이맘 놀이터", "폐비닐 분리배출", "커피박·종이팩 통합 수거"],
+        evidence: ["아이맘 택시 누적 운행 6만4324건", "아이맘 상담소 누적 상담 865명", "아이맘 놀이터 6개소"],
+        risks: ["은평광역자원순환센터 분쟁", "아동·양육 지원 편중", "생활폐기물 감량 원자료 필요"],
+        ask: ["센터 분쟁 현황", "생활폐기물 감량 자료", "아이맘 놀이터 이용자 수와 예약률"],
+        action: "보류",
+        relation: "서울 자치·보육·환경 담당 접점 확인"
+      },
+      {
+        id: "daedeok",
+        name: "대전광역시 대덕구",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["경제"],
+        types: ["혁신경제형"],
+        priority: "중간",
+        stage: "계획·지정 단계",
+        score: 69,
+        thesis: "오정동 도시재생 혁신지구를 기반으로 원도심 산업전환 거점을 추진하는 후보.",
+        pitch: "구청사 이전 부지, 첨단 뿌리산업, 창업·주거·생활SOC를 묶어 원도심 회복력 프레임으로 제안할 수 있습니다.",
+        policies: ["오정동 도시재생 국가시범지구", "오정 혁신지구", "첨단 뿌리산업 엔지니어 클러스터", "오정 창의공작소", "지역공헌센터"],
+        evidence: ["도시재생사업 국가시범지구 선정", "2026년 오정동 도시재생 혁신지구 지정·고시", "2041억 원 규모 조성계획"],
+        risks: ["현재는 지정·계획 단계", "기업 입주·고용·매출 성과 미확인", "대규모 개발사업으로만 보일 위험"],
+        ask: ["실제 기업 입주 계획", "소공인·주민조직 참여 구조", "구청사 이전 부지 운영 계획", "고용·매출 산정 기준"],
+        action: "자료 보강",
+        relation: "대전 지역·도시재생·산업전환 담당 접점 확인"
+      },
+      {
+        id: "suwon",
+        name: "경기도 수원시",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["경제", "환경"],
+        types: ["순환경제형", "자원순환형"],
+        priority: "중간",
+        stage: "성과 일부 확인",
+        score: 73,
+        thesis: "대도시형 지역통화·상권순환과 생활폐기물 감량 행정을 함께 가진 후보.",
+        pitch: "수원페이, 상권보호계획, 음식물류 폐기물 감량, 다회용컵 사업을 대도시 생활경제·자원순환 프레임으로 제안합니다.",
+        policies: ["수원페이", "지역상권 보호도시 종합계획", "사회혁신공간 팔로우", "음식물류 RFID·대형감량기", "다회용컵 대여"],
+        evidence: ["음식물류 폐기물 4750t 감소", "다회용컵 2만4370개 대여", "지역화폐 대규모 운영"],
+        risks: ["지역화폐 규모와 실제 순환효과 구분 필요", "사회혁신공간은 경기도 주도", "생활폐기물 전체 감축 목표 확인 필요"],
+        ask: ["수원페이 가맹점 매출 효과", "음식물류 감량 산정 기준", "다회용컵 회수율", "상권보호계획 실행 실적"],
+        action: "검토 필요",
+        relation: "경기 남부·도시정책·환경 담당 접점 확인"
+      },
+      {
+        id: "yeonsu",
+        name: "인천광역시 연수구",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["경제"],
+        types: ["순환경제형"],
+        priority: "낮음",
+        stage: "성과 일부 확인",
+        score: 61,
+        thesis: "자원순환 일자리와 송도 바이오 산업 인재 연계를 묶을 수 있으나 구 자체성이 약한 보완 후보.",
+        pitch: "자원순환가게, 노인일자리, 바이오기업 지역인재 협약을 연결하되 광역·기업 주도성과 구 자체 기여를 구분해야 합니다.",
+        policies: ["자원순환가게", "노인일자리 연계", "송도 바이오 지역인재 협약", "인천e음 연계"],
+        evidence: ["자원순환가게 16곳 확대", "노인일자리 연계 확인", "바이오기업 지역인재 협약 확인"],
+        risks: ["인천e음·송도바이오 모두 광역·기업 주도성 큼", "순환경제 대표성 보완 필요"],
+        ask: ["연수구 자체 예산·인력 투입", "자원순환가게 처리량", "노인일자리 참여자 수", "지역인재 채용 실적"],
+        action: "보류",
+        relation: "인천·바이오산업·노인일자리 담당 접점 확인"
+      },
+      {
+        id: "yecheon",
+        name: "경상북도 예천군",
+        mayor: "지자체장 공개 프로필 입력 필요",
+        areas: ["사회"],
+        types: ["생활안정형"],
+        priority: "중간",
+        stage: "인프라 구축",
+        score: 68,
+        thesis: "도청신도시 생활인프라 공백을 공공산후조리원과 공영e자전거로 보완하는 후보.",
+        pitch: "신도시와 농촌 면 지역의 이중 구조를 전제로 출산·보육·일상 이동 인프라 보완 프레임을 제안합니다.",
+        policies: ["공공산후조리원", "통합돌봄 클러스터", "공영e자전거", "스마트 교통·보행 안전 인프라"],
+        evidence: ["공공산후조리원 총사업비 110억5500만원", "공영e자전거 누적 대여 45만건", "2026년 4월 기준 일평균 대여 1500회"],
+        risks: ["공공산후조리원 운영 성과 아직 없음", "신도시 외 농촌 면 지역 효과 확인 필요", "e자전거 안전사고·운영비 자료 필요"],
+        ask: ["산후조리원 이용 예약·운영 실적", "e자전거 안전사고 자료", "농촌 면 지역 생활안정 효과", "통합돌봄 클러스터 추진 일정"],
+        action: "자료 보강",
+        relation: "경북·신도시·출산돌봄·교통 담당 접점 확인"
+      }
+    ];
+
+    const mayorProfiles = {
+      seongdong: {
+        name: "유보화",
+        title: "성동구청장",
+        education: ["서울시립대 도시행정대학원 도시행정학 석사", "서울시립대학교 세무학 학사", "순천고등학교 졸업"],
+        career: ["현 민선9기 성동구청장", "전 서울특별시 성동구 부구청장", "전 서울시청 정책기획관·자치행정과장·인력개발과장·디자인정책과장"],
+        source: "https://www.sd.go.kr/mayor/contents.do?key=5434&",
+        checked: "2026-07-07",
+        note: "정책 후보 데이터는 민선8기 성동구 성과를 포함하므로 현직 구청장과 정책 귀속 시점을 구분해야 함"
+      },
+      daedeok: {
+        name: "대덕구청장",
+        title: "대덕구청장",
+        education: ["대덕구 출생", "성균관대학교 경영대학원 석사", "한남대학교 행정복지대학원 석사", "한남대학교 영어영문학과 학사"],
+        career: ["전 정용기 국회의원 보좌관", "전 대덕구의회 의장", "국민의힘 대덕구 당협 상임부위원장", "신탄진번영회 이사"],
+        source: "https://www.daedeok.go.kr/car/goContents.do?link=/car/car01/CAR0102&menuId=CAR0102",
+        checked: "2026-07-07",
+        note: "제공된 공식 페이지 본문 텍스트에는 성명이 직접 노출되지 않아 별도 재확인 필요"
+      },
+      yeongam: {
+        name: "우승희",
+        title: "영암군수",
+        education: [],
+        career: ["2022.07.~ 제43대 영암군수", "제10~11대 전라남도의회 의원", "제11대 전라남도의회 전반기 교육위원회 위원장", "전 국회 보좌관"],
+        source: "https://www.yeongam.go.kr/home/headman/intro/menu1_02/yeongam.go",
+        checked: "2026-07-07",
+        note: "공식 프로필 갱신일 2026-03-04"
+      },
+      suwon: {
+        name: "이재준",
+        title: "수원특례시장",
+        education: ["서울대학교 환경대학원 공학 박사", "서울대학교 환경대학원 환경조경학 석사", "성균관대학교 조경학 학사"],
+        career: ["현 제30대 경기도 수원시장", "제29대 경기도 수원시장", "전 경기도 수원시 제2부시장", "전 국정기획자문위원회 전문위원", "전 대통령직속 국가균형발전위원회 전문위원"],
+        source: "https://mayor.suwon.go.kr/sw-mayor/sw-mayor-01/sw-mayor-01-02.jsp",
+        checked: "2026-07-07",
+        note: "공식 프로필 수정일 2026-05-26"
+      },
+      yeonsu: {
+        name: "이재호",
+        title: "연수구청장",
+        education: ["인천 신광초·상인천중·대헌공고 졸업", "인천대학교 건설환경관리공학과 졸업"],
+        career: ["민선8기 연수구청장", "민선6기 연수구청장", "제5·6대 인천광역시의원", "제6대 인천광역시의회 부의장", "제4대 연수구의회 부의장"],
+        source: "https://www.yeonsu.go.kr/headman/sub/history.asp",
+        checked: "2026-07-07",
+        note: "페이지 메뉴에는 민선9기 공약 구조가 보이나 프로필 본문은 민선8기 표기를 포함"
+      },
+      "gwangju-dong": {
+        name: "임택",
+        title: "광주광역시 동구청장",
+        education: ["전남 무안 출생", "전남대학교 불어불문학과 졸업", "조선대학교 정책대학원 자치행정학 석사", "전남대학교 일반대학원 정치학과 박사 수료"],
+        career: ["2018.7.~ 광주 동구청장", "대한민국 시장군수구청장협의회 대변인", "광주광역시 구청장협의회 회장", "대한민국건강도시협의회 의장", "전 제7대 광주광역시의회 의원"],
+        source: "https://www.donggu.kr/menu.es?mid=a50102000000",
+        checked: "2026-07-07",
+        note: "공식 프로필 본문 기준"
+      },
+      eunpyeong: {
+        name: "김미경",
+        title: "은평구청장",
+        education: ["고려대학교 정책대학원 행정학 석사"],
+        career: ["제20·21대 은평구청장", "전국 사회연대경제지방정부협의회 회장", "한국인권도시협의회 회장", "참좋은지방정부협의회 수석부회장", "전 서울시의회 도시계획관리위원회 위원장"],
+        source: "https://www.ep.go.kr/mayor/contents.do?key=3432",
+        checked: "2026-07-07",
+        note: "공식 프로필 최종수정일 2024-11-12"
+      },
+      gwangmyeong: {
+        name: "박승원",
+        title: "광명시장",
+        education: [],
+        career: ["현 민선7기·8기 경기도 광명시장", "더불어민주당 참좋은지방정부위원회 위원장", "더불어민주당 전국자치분권민주지도자회의 상임대표", "공정관광 지방정부협의회 공동 회장", "전 제8·9대 경기도의회 의원"],
+        source: "https://www.gm.go.kr/pd/psw/PDPSW_13000.jsp",
+        checked: "2026-07-07",
+        note: "제공된 공식 페이지 기준. 민선9기 여부는 추가 확인 필요"
+      },
+      taebaek: {
+        name: "이상호",
+        title: "태백시장",
+        education: ["한양대학교 행정·자치대학원 지방자치학 석사"],
+        career: ["제17대(민선8기) 태백시장", "전 제10대 강원도의회 의원", "전 제10대 강원도의회 예산결산특별위원회 위원"],
+        source: "https://www.taebaek.go.kr/mayor/contents.do?key=1265",
+        checked: "2026-07-07",
+        note: "공식 페이지 본문은 민선8기 표기"
+      },
+      samcheok: {
+        name: "박상수",
+        title: "삼척시장",
+        education: ["진주초등학교 졸업", "삼척중·고등학교 졸업", "삼척산업대학교 졸업", "관동대학교 행정대학원 졸업"],
+        career: ["제9대 삼척시장", "제6·7·8·10대 강원특별자치도의회의원", "제8대 강원특별자치도의회 후반기 의장"],
+        source: "https://www.samcheok.go.kr/intro/00355/00357.web",
+        checked: "2026-07-07",
+        note: "공식 페이지 최종수정일 2023-02-02"
+      },
+      yangcheon: {
+        name: "이기재",
+        title: "양천구청장",
+        education: ["동국대학교 토목공학과 학사", "연세대학교 대학원 도시계획 석사", "연세대학교 대학원 도시공학 박사"],
+        career: ["2022 민선8기 양천구청장", "2026 민선9기 양천구청장", "전 청와대 대통령실 정무수석실 행정관", "전 산업통상자원부 장관정책보좌관", "전 제주특별자치도 서울본부 본부장"],
+        source: "https://www.yangcheon.go.kr/mayor/mayor/04/10402000000002022062802.jsp",
+        checked: "2026-07-07",
+        note: "공식 프로필 수정일 2026-06-30"
+      },
+      yecheon: {
+        name: "안병윤",
+        title: "예천군수",
+        education: ["예천 보문국민학교 졸업", "대창중학교 졸업", "대건고등학교 졸업", "연세대학교 사회과학대학 행정학 학사"],
+        career: ["2026.7.1.~ 민선9기 제39대 예천군수", "제39회 행정고시 합격", "전 행정안전부 대변인", "전 제16대 부산광역시 행정부시장", "전 경북도립대학교 총장"],
+        source: "https://www.ycg.kr/open.content/mayor/mayor/profile/",
+        checked: "2026-07-07",
+        note: "공식 프로필 최종수정일 2026-07-06"
+      },
+      chuncheon: {
+        name: "육동한",
+        title: "춘천시장",
+        education: ["춘천 효자동 출생", "춘천고", "한양대 경제학과", "위스콘신대 공공정책학 석사"],
+        career: ["민선8기 춘천시장", "전 국무총리실 국무차장", "전 기획재정부 경제정책국장·정책조정국장", "전 강원연구원장"],
+        source: "https://www.chuncheon.go.kr/mayor/about-mayor/profile/",
+        checked: "2026-07-07",
+        note: "공식 페이지 기준. 사용자가 제공한 URL 목록에는 없으나 기존 후보라 보강"
+      },
+      namwon: {
+        name: "양충모",
+        title: "남원시장",
+        education: ["남원중학교 졸업", "전라고등학교 졸업", "연세대학교 경제학 학사", "서울대학교 행정학 석사", "듀크대학교 공공정책학 석사", "가천대학교 경영학 박사"],
+        career: ["제11대 남원시장", "제34회 행정고시 재경직렬 합격", "전 기획재정부 재정관리관", "전 제4대 새만금개발청장", "전 전북대학교 교수"],
+        source: "https://www.namwon.go.kr/mayor/",
+        checked: "2026-07-07",
+        note: "공식 페이지 기준. 사용자가 제공한 URL 목록에는 없으나 기존 후보라 보강"
+      }
+    };
+
+    const bidMatches = {
+      suwon: [
+        {
+          title: "제63회 수원화성문화제 행사운영 용역(협상)",
+          bidNo: "R26BK01487453-000",
+          agency: "경기도 수원시",
+          amount: "사업금액 1,226,000,000원",
+          schedule: "공고 2026-04-28, 입찰마감 2026-05-19 16:00",
+          keywords: ["축제", "관광", "문화유산", "행사운영"],
+          fit: "수원화성이라는 문화유산 기반 관광 콘텐츠가 생활안정형의 지역 매력·생활인프라, 순환경제형의 상권·방문객 소비 환류와 연결됩니다.",
+          source: "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01487453&bidPbancOrd=000"
+        },
+        {
+          title: "2026년 정조대왕 능행차 공동재현 행사 용역(협상)",
+          bidNo: "R26 계열 공고",
+          agency: "경기도 수원시",
+          amount: "추정가격 약 8.6억원",
+          schedule: "2026-05-19 마감 공고로 확인",
+          keywords: ["축제", "관광", "역사재현", "행사대행"],
+          fit: "역사 재현형 축제는 도시 브랜드, 관광객 유입, 원도심 상권 연계의 영업 포인트로 활용 가능합니다.",
+          source: "https://g2b.dima.tools/list/R26BK01406681?ord=001"
+        }
+      ],
+      taebaek: [
+        {
+          title: "2026년 태백 천상의 산나물 축제 대행 용역",
+          bidNo: "R26BK01417853-000",
+          agency: "강원특별자치도 태백시",
+          amount: "배정예산 90,560,000원",
+          schedule: "공고 2026-03-24, 입찰마감 2026-03-30 10:00",
+          keywords: ["축제", "관광", "지역특산물", "행사대행"],
+          fit: "폐광지역 전환 서사에 산림·먹거리·관광 축제를 붙이면 지역경제 다각화와 방문객 기반 회복력 포인트가 됩니다.",
+          source: "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01417853&bidPbancOrd=000"
+        },
+        {
+          title: "제33회 태백산 눈축제 총괄대행 용역",
+          bidNo: "R25BK01143988-000",
+          agency: "재단법인 태백시문화재단",
+          amount: "사업비 900,000,000원",
+          schedule: "공고 2025-11-10, 과업기간 2026-03-01까지",
+          keywords: ["축제", "겨울관광", "문화재단", "총괄대행"],
+          fit: "눈축제는 태백의 계절형 관광자산으로, 탄소중립형 후보의 에너지전환 서사와 별도 관광경제 접점을 제공합니다.",
+          source: "https://www.bidpro.co.kr/n0_ipchal/konggo/svc/konggo_view.asp?num=2968431"
+        }
+      ],
+      gwangmyeong: [
+        {
+          title: "2026 페스티벌 광명 기획운영대행 용역",
+          bidNo: "R26BK01476368-000",
+          agency: "경기도 광명시",
+          amount: "기초금액 545,000,000원",
+          schedule: "공고 2026-04-21, 입찰마감 2026-05-11 17:00",
+          keywords: ["축제", "관광", "문화관광과", "기획운영"],
+          fit: "광명시의 자원순환·탄소중립 정책과 축제 운영을 연결하면 시민참여형 회복력 캠페인으로 확장할 수 있습니다.",
+          source: "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01476368&bidPbancOrd=000"
+        },
+        {
+          title: "2026년 제23회 광명시 평생학습축제 행사 대행 용역",
+          bidNo: "R26BK01606167-000",
+          agency: "경기도 광명시",
+          amount: "금액 공고서 확인 필요",
+          schedule: "제안서 제출 2026-07-10",
+          keywords: ["축제", "평생학습", "시민참여", "행사대행"],
+          fit: "기후의병·탄소저금통 같은 시민참여 플랫폼과 평생학습 축제를 연결해 교육형 지역회복력 메시지로 제안 가능합니다.",
+          source: "https://www.bidpro.co.kr/n0_ipchal/konggo/svc/konggo_view.asp?num=3138068"
+        }
+      ],
+      seongdong: [
+        {
+          title: "서울숲 일대 문화관광타운 조성계획 수립",
+          bidNo: "나라장터 축제·관광 공고 직접 매칭 미확인",
+          agency: "서울특별시 성동구",
+          amount: "공약가계부상 문화관광타운 조성계획 400백만원",
+          schedule: "민선8기 연차별 계획: 종합발전방안 용역 착수, 문화관광타운 조성계획 수립",
+          keywords: ["관광", "서울숲", "문화관광타운", "성수"],
+          fit: "성수 혁신경제·상권관리·문화관광타운을 묶으면 지역 산업과 방문경제의 환류 여부를 평가 포인트로 삼을 수 있습니다.",
+          source: "https://www.sd.go.kr/main/contents.do?key=5373"
+        },
+        {
+          title: "서울숲재즈페스티벌·응봉산 개나리축제·두모포 페스티벌 확대 운영",
+          bidNo: "입찰 모니터링 키워드",
+          agency: "서울특별시 성동구",
+          amount: "공약가계부상 서울숲재즈페스티벌 249백만원, 응봉산 개나리축제 235백만원, 두모포 페스티벌 920백만원",
+          schedule: "향후 나라장터/성동구 고시공고 모니터링 필요",
+          keywords: ["축제", "서울숲", "응봉산", "두모포"],
+          fit: "문화축제 확대는 성수 젠트리피케이션 리스크를 상생·주민 환류 구조로 보완하는 영업 질문으로 전환할 수 있습니다.",
+          source: "https://www.sd.go.kr/main/contents.do?key=5373"
+        }
+      ],
+      yeongam: [
+        {
+          title: "2026년 영암무화과축제 행사대행용역",
+          bidNo: "R26BK01565121-000",
+          agency: "전라남도 영암군",
+          amount: "예산액 80,000,000원, 추정가격 72,727,273원",
+          schedule: "공고 2026-06-08, 제안서 접수 2026-06-22",
+          keywords: ["축제", "관광", "지역특산물", "행사대행"],
+          fit: "무화과축제는 영암의 먹거리·지역상권·농산물 순환과 직접 연결되어 순환경제형 평가 포인트로 쓰기 좋습니다.",
+          source: "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01565121&bidPbancOrd=000"
+        },
+        {
+          title: "2025년 영암왕인문화축제 행사운영 및 홍보 용역",
+          bidNo: "20241240469-00",
+          agency: "재단법인 영암문화재단",
+          amount: "배정예산 700,000,000원",
+          schedule: "공고 2024-12-27, 개찰 2025-01-22",
+          keywords: ["축제", "문화관광", "홍보", "행사운영"],
+          fit: "왕인문화축제는 지역 정체성과 관광 홍보의 핵심 소재라, 지역순환경제·생활인구 유입 논리와 결합 가능합니다.",
+          source: "https://www.pro1.co.kr/n0_ipchal/konggo/svc/konggo_view.asp?num=2776771"
+        }
+      ],
+      "gwangju-dong": [
+        {
+          title: "제23회 광주 추억의 충장축제 프로그램 제작 및 총괄운영",
+          bidNo: "R26BK01455502-000",
+          agency: "광주광역시 동구",
+          amount: "사업금액 600,000,000원, 추정가격 545,454,545원",
+          schedule: "공고 2026-04-09, 입찰마감 2026-04-30 17:00",
+          keywords: ["축제", "관광", "충장축제", "총괄운영"],
+          fit: "원도심 생활권 회복과 충장축제를 연결하면 돌봄·관계망 회복뿐 아니라 상권·문화관광 회복력까지 확장됩니다.",
+          source: "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01455502&bidPbancOrd=000"
+        },
+        {
+          title: "제2회 동동페스티벌 운영 용역",
+          bidNo: "R26BK01583641-000",
+          agency: "재단법인 광주광역시동구문화관광재단",
+          amount: "기초금액 78,000,000원",
+          schedule: "공고 2026-06-16, 입찰마감 2026-06-29 14:00",
+          keywords: ["축제", "문화관광재단", "지역행사", "운영"],
+          fit: "소규모 문화관광재단 행사 입찰은 생활권 단위 주민참여·지역문화 기반 회복력 사례를 보강합니다.",
+          source: "https://www.bidpro.co.kr/n0_ipchal/konggo/svc/konggo_view.asp?num=3130874"
+        }
+      ],
+      yecheon: [
+        {
+          title: "2026 도청신도시 버블런 행사대행 용역",
+          bidNo: "R26BK01543794-000",
+          agency: "경상북도 예천군",
+          amount: "배정예산 117,000,000원, 추정가격 106,363,636원",
+          schedule: "공고 2026-05-26, 입찰마감 2026-06-16 16:00",
+          keywords: ["축제", "행사", "도청신도시", "생활인프라"],
+          fit: "도청신도시 생활인프라 보완형 후보라는 기존 평가와 맞물려, 신도시 주민 체감형 생활문화 행사로 해석할 수 있습니다.",
+          source: "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01543794&bidPbancOrd=000"
+        },
+        {
+          title: "제13회 경상북도 평생학습박람회-2026 예천 행사대행 용역",
+          bidNo: "R26BK01554951-000",
+          agency: "경상북도 예천군",
+          amount: "배정예산 330,000,000원, 추정가격 300,000,000원",
+          schedule: "공고 2026-06-01, 입찰마감 2026-06-22 16:00",
+          keywords: ["행사", "평생학습", "박람회", "생활안정"],
+          fit: "출산·보육·이동 인프라뿐 아니라 평생학습 박람회까지 묶으면 신도시 생활서비스 보완 프레임이 강해집니다.",
+          source: "https://www.bidpro.co.kr/n0_ipchal/konggo/svc/konggo_view.asp?num=3121449"
+        }
+      ]
+    };
+
+    const relationRules = [
+      {
+        title: "공식 관계",
+        text: "같은 기관 근무, 위원회 참여, 협약 체결, 공개 캠프 직책처럼 문서나 기사로 확인되는 관계만 기록합니다.",
+        badge: "우선 사용"
+      },
+      {
+        title: "정책 네트워크",
+        text: "담당 부서, 산하기관, 중간지원조직, 지역 대학, 사회적경제조직, 협약 기업을 정책 실행 주체로 연결합니다.",
+        badge: "핵심"
+      },
+      {
+        title: "내부 접점",
+        text: "한겨레 내부 기자, 간부, 필진, 외부 기고자 중 해당 지역·정책·인물과 공개 접점이 있는 사람을 찾습니다.",
+        badge: "영업 경로"
+      },
+      {
+        title: "약한 연결",
+        text: "동문, 같은 지역, 같은 정당, 유사 경력은 접촉 가설로만 쓰고 단독 근거로 삼지 않습니다.",
+        badge: "주의"
+      },
+      {
+        title: "사용 금지",
+        text: "비공개 연락처, 사적 친분 추정, 확인되지 않은 소문, 민감 개인정보는 저장하지 않습니다.",
+        badge: "금지"
+      },
+      {
+        title: "출처 등급",
+        text: "공식자료, 언론보도, 회의록, 지자체 보도자료, 내부 메모를 분리하고 신뢰도와 확인일을 남깁니다.",
+        badge: "필수"
+      }
+    ];
+
+    const areaMeta = {
+      "경제": {
+        types: ["혁신경제형", "순환경제형"],
+        summary: "산업·고용·상권·조달·금융·주민 삶의 변화가 지역 안에서 순환되는지를 봅니다.",
+        criteria: ["실제 정책 사례와 실행 성과", "유형 대표성", "지역 산업·상권·고용 환류", "현장성·기사화 가능성", "성과 과장 및 계획 단계 리스크"],
+        fit: ["지역 산업구조 전환", "창업·일자리 기반", "중간지원·상생관리", "지역화폐·공공조달·기금·먹거리 순환"]
+      },
+      "환경": {
+        types: ["자원순환형", "탄소중립형"],
+        summary: "폐기물 감량·재사용·자원화와 탄소중립 실행체계가 제도·성과·주민 행동 변화로 연결되는지를 봅니다.",
+        criteria: ["정책·제도·성과·현장성 연결", "외부 통계 또는 독립 보도 확인", "주민 참여와 행동 변화", "직접 감축·흡수·적응 성과 구분", "분쟁·계획 단계 리스크"],
+        fit: ["생활폐기물 처리구조 혁신", "다회용·수리수선·분리배출 체계", "온실가스감축인지예산", "주민참여형 재생에너지·수익공유"]
+      },
+      "사회": {
+        types: ["돌봄강화형", "생활안정형"],
+        summary: "돌봄, 이동권, 주거, 출산·보육, 청년 정착 등 일상 기반을 실제 행정체계와 지역 주체가 안정화하는지를 봅니다.",
+        criteria: ["서비스 제공을 넘어선 통합 실행체계", "정량 이용 실적과 대상자 변화", "의료·요양·복지·주거·이동 연결", "현장 체감도와 취약계층 효과", "운영 성과 미확인 리스크"],
+        fit: ["통합돌봄 전담조직·창구", "농촌·원도심 생활권 돌봄", "어르신 이동권", "청년·신혼부부 주거와 정착", "출산·보육 인프라"]
+      }
+    };
+
+    const state = {
+      selectedId: "seongdong",
+      view: "dashboard",
+      tab: "summary",
+      activeArea: "경제",
+      pipelineArea: "경제"
+    };
+
+    const areaFilter = document.querySelector("#areaFilter");
+    const priorityFilter = document.querySelector("#priorityFilter");
+    const stageFilter = document.querySelector("#stageFilter");
+    const riskFilter = document.querySelector("#riskFilter");
+    const search = document.querySelector("#search");
+
+    function uniq(values) {
+      return [...new Set(values)].sort();
+    }
+
+    function optionize(select, label, values) {
+      select.innerHTML = [`<option value="">${label}</option>`, ...values.map(v => `<option value="${v}">${v}</option>`)].join("");
+    }
+
+    function badgeClass(areaOrType) {
+      if (["경제", "혁신경제형", "순환경제형"].includes(areaOrType)) return "b-econ";
+      if (["환경", "자원순환형", "탄소중립형"].includes(areaOrType)) return "b-env";
+      if (["사회", "돌봄강화형", "생활안정형"].includes(areaOrType)) return "b-social";
+      return "b-neutral";
+    }
+
+    function getSelected() {
+      return candidates.find(c => c.id === state.selectedId) || candidates[0];
+    }
+
+    function getMayorProfile(candidate) {
+      return mayorProfiles[candidate.id] || {
+        name: candidate.mayor || "프로필 미입력",
+        title: "지자체장",
+        education: [],
+        career: [],
+        source: "",
+        checked: "",
+        note: "공식 프로필 입력 필요"
+      };
+    }
+
+    function areaCandidates(area) {
+      return candidates.filter(c => !area || c.areas.includes(area));
+    }
+
+    function areaFitItems(c) {
+      const items = [];
+      c.types.forEach(type => {
+        if (type === "혁신경제형") items.push("혁신경제형: 산업집적, 창업·일자리, 중간지원, 상생관리의 결합 여부");
+        if (type === "순환경제형") items.push("순환경제형: 지역화폐·조달·기금·먹거리·사회적경제가 지역 안에서 순환되는지");
+        if (type === "자원순환형") items.push("자원순환형: 폐기물 감량, 재사용, 분리배출, 자원화가 주민 행동 변화와 연결되는지");
+        if (type === "탄소중립형") items.push("탄소중립형: 감축·에너지전환·시민참여·제도화 성과를 현재 성과와 계획으로 구분");
+        if (type === "돌봄강화형") items.push("돌봄강화형: 의료·요양·복지·주거·이동·관계망 회복이 통합 실행체계로 묶이는지");
+        if (type === "생활안정형") items.push("생활안정형: 이동권·주거·출산보육·청년정착 등 일상 기반 안정화 효과");
+      });
+      return [...new Set(items)];
+    }
+
+    function policyLines(c) {
+      return c.policies.slice(0, 5).map((policy, index) => {
+        const marked = index < 3 ? `<mark class="highlight">${policy}</mark>` : policy;
+        return `${marked} - ${areaFitItems(c)[index % areaFitItems(c).length] || "평가 항목과의 연결성 확인"}`;
+      });
+    }
+
+    function getBidMatches(candidate) {
+      return bidMatches[candidate.id] || [];
+    }
+
+    function bidCards(candidate, limit = 10) {
+      const bids = getBidMatches(candidate).slice(0, limit);
+      if (!bids.length) {
+        return `<div class="bid-card no-bid"><strong>축제·관광 입찰정보 미입력</strong><div class="sub">나라장터에서 지자체명 + 축제/관광/문화관광/행사대행 키워드로 추가 확인이 필요합니다.</div></div>`;
+      }
+      return bids.map(bid => `
+        <article class="bid-card ${bid.bidNo.includes("미확인") || bid.bidNo.includes("모니터링") ? "no-bid" : ""}">
+          <strong>${bid.title}</strong>
+          <div class="bid-meta">
+            <span class="badge b-neutral">${bid.bidNo}</span>
+            <span class="badge ${badgeClass(candidate.areas[0])}">${bid.agency}</span>
+          </div>
+          <div class="sub">${bid.amount}</div>
+          <div class="sub">${bid.schedule}</div>
+          <div class="badge-row">${bid.keywords.map(k => `<span class="badge b-neutral">${k}</span>`).join("")}</div>
+          <div><mark class="highlight">평가 적용</mark> ${bid.fit}</div>
+          <a href="${bid.source}" target="_blank" rel="noopener">공고/근거 보기</a>
+        </article>
+      `).join("");
+    }
+
+    function filteredCandidates() {
+      const q = search.value.trim().toLowerCase();
+      return candidates.filter(c => {
+        const haystack = [c.name, c.priority, c.stage, c.thesis, c.pitch, ...c.areas, ...c.types, ...c.policies, ...c.risks].join(" ").toLowerCase();
+        const riskHit = !riskFilter.value || c.risks.some(r => r.includes(riskFilter.value));
+        return (!q || haystack.includes(q))
+          && (!state.activeArea || c.areas.includes(state.activeArea))
+          && (!areaFilter.value || c.areas.includes(areaFilter.value))
+          && (!priorityFilter.value || c.priority === priorityFilter.value)
+          && (!stageFilter.value || c.stage === stageFilter.value)
+          && riskHit;
+      });
+    }
+
+    function renderStats() {
+      const scoped = areaCandidates(state.activeArea);
+      const high = scoped.filter(c => c.priority === "높음").length;
+      const multi = scoped.filter(c => c.types.length > 1).length;
+      const verify = scoped.filter(c => c.stage !== "성과 확인").length;
+      const avg = Math.round(scoped.reduce((sum, c) => sum + c.score, 0) / Math.max(scoped.length, 1));
+      document.querySelector("#stats").innerHTML = [
+        ["영역 후보", scoped.length],
+        ["고우선 후보", high],
+        ["복수 유형 후보", multi],
+        ["평균 영업점수", avg]
+      ].map(([label, value]) => `<div class="stat"><strong>${value}</strong><span>${label}</span></div>`).join("");
+    }
+
+    function renderAreaCards() {
+      document.querySelector("#areaCards").innerHTML = Object.entries(areaMeta).map(([area, meta]) => {
+        const count = areaCandidates(area).length;
+        return `
+          <button class="area-card ${state.activeArea === area ? "active" : ""}" data-area="${area}">
+            <span class="badge ${badgeClass(area)}">${meta.types.join(" · ")}</span>
+            <strong>${area} 영역</strong>
+            <p>${meta.summary}</p>
+            <div class="sub">${count}개 후보 지자체</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderAreaOverview() {
+      const meta = areaMeta[state.activeArea] || areaMeta["경제"];
+      document.querySelector("#areaOverview").innerHTML = `
+        <div>
+          <h3>${state.activeArea || "전체"} 영역 평가사항</h3>
+          <p>${meta.summary}</p>
+        </div>
+        <div>
+          <div class="badge-row">${meta.criteria.map(item => `<span class="badge b-neutral">${item}</span>`).join("")}</div>
+          <ul class="mini-list fit-list" style="margin-top:10px">${meta.fit.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    function renderTable() {
+      const rows = filteredCandidates();
+      document.querySelector("#resultCount").textContent = `${rows.length}곳 표시`;
+      document.querySelector("#candidateRows").innerHTML = rows.map(c => `
+        <tr class="${c.id === state.selectedId ? "selected" : ""}">
+          <td>
+            <button class="place-btn" data-select="${c.id}">${c.name}</button>
+            <div class="sub">${c.stage}</div>
+          </td>
+          <td><div class="badge-row">${c.types.map(t => `<span class="badge ${badgeClass(t)}">${t}</span>`).join("")}</div></td>
+          <td><span class="badge ${c.priority === "높음" ? "b-econ" : c.priority === "중간" ? "b-social" : "b-risk"}">${c.priority}</span></td>
+          <td><span class="score">${c.score}</span></td>
+          <td>${c.pitch}<div class="sub">${c.policies.slice(0, 3).join(" · ")}</div></td>
+          <td><div class="badge-row">${c.risks.slice(0, 2).map(r => `<span class="badge b-risk">${r}</span>`).join("")}</div></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderDetail() {
+      const c = getSelected();
+      document.querySelector("#detailPanel").innerHTML = `
+        <div class="hero-detail">
+          <div class="badge-row">${c.areas.map(a => `<span class="badge ${badgeClass(a)}">${a}</span>`).join("")}</div>
+          <h3>${c.name}</h3>
+          <p>${c.thesis}</p>
+        </div>
+        <div class="detail-body">
+          <div class="tabs">
+            <button class="${state.tab === "summary" ? "active" : ""}" data-tab="summary">요약</button>
+            <button class="${state.tab === "policy" ? "active" : ""}" data-tab="policy">정책</button>
+            <button class="${state.tab === "risk" ? "active" : ""}" data-tab="risk">리스크</button>
+          </div>
+          ${state.tab === "summary" ? detailSummary(c) : state.tab === "policy" ? detailPolicy(c) : detailRisk(c)}
+        </div>
+      `;
+      renderBrief();
+    }
+
+    function detailSummary(c) {
+      const profile = getMayorProfile(c);
+      return `
+        <div class="section">
+          <h4>영업 판단</h4>
+          <div class="kv">
+            <div>우선도</div><div><span class="badge ${c.priority === "높음" ? "b-econ" : c.priority === "중간" ? "b-social" : "b-risk"}">${c.priority}</span></div>
+            <div>영업 점수</div><div>${c.score}점</div>
+            <div>추천 메시지</div><div>${c.pitch}</div>
+            <div>다음 액션</div><div>${c.action}</div>
+            <div>관계 가설</div><div>${c.relation}</div>
+          </div>
+        </div>
+        <div class="section">
+          <h4>유형 매칭</h4>
+          <div class="badge-row">${c.types.map(t => `<span class="badge ${badgeClass(t)}">${t}</span>`).join("")}</div>
+        </div>
+        <div class="section">
+          <h4>현재 지자체장 프로필</h4>
+          <div class="kv">
+            <div>성명</div><div>${profile.name}</div>
+            <div>직위</div><div>${profile.title}</div>
+            <div>확인일</div><div>${profile.checked || "미입력"}</div>
+            <div>출처</div><div>${profile.source ? `<a href="${profile.source}" target="_blank" rel="noopener">공식 프로필 페이지</a>` : "출처 입력 필요"}</div>
+          </div>
+        </div>
+        <div class="section">
+          <h4>학력·경력 요약</h4>
+          <ul class="mini-list">
+            ${profile.education.slice(0, 3).map(item => `<li>학력: ${item}</li>`).join("")}
+            ${profile.career.slice(0, 4).map(item => `<li>경력: ${item}</li>`).join("")}
+            <li>${profile.note}</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function detailPolicy(c) {
+      return `
+        <div class="section">
+          <h4>주요 정책·공약과 평가 적용 포인트</h4>
+          <ul class="mini-list fit-list">${policyLines(c).map(line => `<li>${line}</li>`).join("")}</ul>
+        </div>
+        <div class="section">
+          <h4>축제·관광 입찰정보</h4>
+          <div class="bid-grid">${bidCards(c)}</div>
+        </div>
+        <div class="section">
+          <h4>확인된 성과</h4>
+          <ul class="mini-list">${c.evidence.map(e => `<li>${e}</li>`).join("")}</ul>
+        </div>
+        <div class="section">
+          <h4>한겨레지역회복력평가 매칭</h4>
+          <ul class="mini-list">${areaFitItems(c).map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    function detailRisk(c) {
+      return `
+        <div class="section">
+          <h4>주의할 리스크</h4>
+          <ul class="mini-list">${c.risks.map(r => `<li>${r}</li>`).join("")}</ul>
+        </div>
+        <div class="section">
+          <h4>자료 요청 목록</h4>
+          <ul class="mini-list">${c.ask.map(a => `<li>${a}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    function renderPipeline() {
+      renderPipelineAreaTabs();
+      const lanes = ["검토 필요", "자료 보강", "내부 연결 탐색", "접촉 준비", "보류", "진행 중"];
+      const scoped = areaCandidates(state.pipelineArea);
+      document.querySelector("#pipelineBoard").innerHTML = lanes.map(lane => `
+        <div class="lane">
+          <h3>${lane}</h3>
+          ${scoped.filter(c => c.action === lane).map(c => `
+            <div class="deal">
+              <strong>${c.name}</strong>
+              <div class="sub">${getMayorProfile(c).title} ${getMayorProfile(c).name}</div>
+              <div class="badge-row">${c.types.slice(0, 2).map(t => `<span class="badge ${badgeClass(t)}">${t}</span>`).join("")}</div>
+              <ul class="mini-list fit-list" style="margin-top:8px">
+                ${policyLines(c).slice(0, 3).map(line => `<li>${line}</li>`).join("")}
+              </ul>
+              <div class="bid-grid" style="margin-top:8px">${bidCards(c, 1)}</div>
+              <div class="sub" style="margin-top:8px">자료 요청: ${c.ask[0]}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderPipelineAreaTabs() {
+      document.querySelector("#pipelineAreaTabs").innerHTML = Object.keys(areaMeta).map(area => `
+        <button class="${state.pipelineArea === area ? "active" : ""}" data-pipeline-area="${area}">
+          ${area} 영역 ${areaCandidates(area).length}
+        </button>
+      `).join("");
+    }
+
+    function renderNetwork() {
+      document.querySelector("#networkCards").innerHTML = relationRules.map(rule => `
+        <article class="network-card">
+          <span class="badge ${rule.badge === "금지" ? "b-risk" : rule.badge === "핵심" ? "b-econ" : "b-neutral"}">${rule.badge}</span>
+          <h3>${rule.title}</h3>
+          <p>${rule.text}</p>
+        </article>
+      `).join("");
+    }
+
+    function briefText(c) {
+      const profile = getMayorProfile(c);
+      const bidSummary = getBidMatches(c).map(b => `- ${b.title} / ${b.bidNo} / ${b.amount} / ${b.schedule}\n  적용: ${b.fit}\n  출처: ${b.source}`).join("\n");
+      return `[${c.name}] 한겨레지역회복력평가 영업 브리프
+
+1. 한 줄 판단
+${c.thesis}
+
+2. 제안 프레임
+${c.pitch}
+
+3. 매칭 유형
+${c.types.join(", ")}
+
+4. 현재 지자체장 프로필
+- 성명/직위: ${profile.title} ${profile.name}
+- 학력 요약: ${profile.education.slice(0, 3).join(" / ") || "공식 프로필 보강 필요"}
+- 경력 요약: ${profile.career.slice(0, 4).join(" / ") || "공식 프로필 보강 필요"}
+- 출처: ${profile.source || "입력 필요"}
+- 확인일: ${profile.checked || "입력 필요"}
+- 메모: ${profile.note}
+
+5. 핵심 정책
+${c.policies.map(p => `- ${p}`).join("\n")}
+
+6. 확인된 성과
+${c.evidence.map(e => `- ${e}`).join("\n")}
+
+7. 축제·관광 입찰정보
+${bidSummary || "- 관련 입찰정보 추가 확인 필요"}
+
+8. 주의할 리스크
+${c.risks.map(r => `- ${r}`).join("\n")}
+
+9. 사전 자료 요청
+${c.ask.map(a => `- ${a}`).join("\n")}
+
+10. 내부 연결 탐색
+- ${c.relation}
+
+11. 첫 접촉 메시지 초안
+귀 지자체의 ${c.policies.slice(0, 2).join(" 및 ")}은 한겨레지역회복력평가의 ${c.types.join("·")} 관점에서 의미 있게 다룰 수 있는 정책 사례입니다. 특히 계획이나 선언이 아니라 지역 안에서 제도, 실행, 성과, 현장성이 어떻게 연결되는지를 함께 확인하고 싶습니다.`;
+    }
+
+    function renderBrief() {
+      const c = getSelected();
+      const title = document.querySelector("#briefTitle");
+      const text = document.querySelector("#briefText");
+      if (title && text) {
+        title.textContent = `${c.name} 브리프`;
+        text.value = briefText(c);
+      }
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("hidden", v.id !== view));
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      if (view === "pipeline") renderPipeline();
+      if (view === "network") renderNetwork();
+      if (view === "brief") renderBrief();
+    }
+
+    function init() {
+      optionize(areaFilter, "전체 영역", uniq(candidates.flatMap(c => c.areas)));
+      areaFilter.value = state.activeArea;
+      optionize(priorityFilter, "전체 우선도", uniq(candidates.map(c => c.priority)));
+      optionize(stageFilter, "전체 단계", uniq(candidates.map(c => c.stage)));
+      optionize(riskFilter, "전체 리스크", uniq(candidates.flatMap(c => c.risks)).slice(0, 18));
+      renderAreaCards();
+      renderAreaOverview();
+      renderStats();
+      renderTable();
+      renderDetail();
+      renderNetwork();
+      renderPipeline();
+    }
+
+    document.addEventListener("click", event => {
+      const select = event.target.closest("[data-select]");
+      if (select) {
+        state.selectedId = select.dataset.select;
+        renderTable();
+        renderDetail();
+      }
+
+      const tab = event.target.closest("[data-tab]");
+      if (tab) {
+        state.tab = tab.dataset.tab;
+        renderDetail();
+      }
+
+      const nav = event.target.closest("[data-view]");
+      if (nav) {
+        switchView(nav.dataset.view);
+      }
+
+      const area = event.target.closest("[data-area]");
+      if (area) {
+        state.activeArea = area.dataset.area;
+        state.pipelineArea = state.activeArea;
+        areaFilter.value = state.activeArea;
+        const first = areaCandidates(state.activeArea)[0];
+        if (first) state.selectedId = first.id;
+        renderAreaCards();
+        renderAreaOverview();
+        renderStats();
+        renderTable();
+        renderDetail();
+      }
+
+      const pipelineArea = event.target.closest("[data-pipeline-area]");
+      if (pipelineArea) {
+        state.pipelineArea = pipelineArea.dataset.pipelineArea;
+        renderPipeline();
+      }
+    });
+
+    areaFilter.addEventListener("input", () => {
+      state.activeArea = areaFilter.value;
+      if (state.activeArea) state.pipelineArea = state.activeArea;
+      const first = areaCandidates(state.activeArea)[0];
+      if (first) state.selectedId = first.id;
+      renderAreaCards();
+      renderAreaOverview();
+      renderStats();
+      renderTable();
+      renderDetail();
+    });
+
+    [priorityFilter, stageFilter, riskFilter, search].forEach(el => {
+      el.addEventListener("input", renderTable);
+    });
+
+    document.querySelector("#resetFilters").addEventListener("click", () => {
+      [areaFilter, priorityFilter, stageFilter, riskFilter, search].forEach(el => el.value = "");
+      state.activeArea = "경제";
+      areaFilter.value = state.activeArea;
+      const first = areaCandidates(state.activeArea)[0];
+      if (first) state.selectedId = first.id;
+      renderTable();
+      renderAreaCards();
+      renderAreaOverview();
+      renderStats();
+      renderDetail();
+    });
+
+    document.querySelector("#printDetail").addEventListener("click", () => window.print());
+
+    document.querySelector("#refreshBrief").addEventListener("click", renderBrief);
+
+    document.querySelector("#copyBrief").addEventListener("click", async () => {
+      const text = document.querySelector("#briefText").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.querySelector("#copyBrief").textContent = "복사됨";
+        setTimeout(() => document.querySelector("#copyBrief").textContent = "복사", 1200);
+      } catch {
+        document.querySelector("#briefText").select();
+      }
+    });
+
+    init();
+  </script>
 </body>
 </html>

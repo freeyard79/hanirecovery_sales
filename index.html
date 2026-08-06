@@ -101,6 +101,11 @@
   .tier-badge.t3{background:#eeeeee;color:#666;border:1.5px solid #dcdcdc;}
   .story-note{font-size:13.5px;color:#1a5aa6;margin-top:12px;background:#eaf2fb;border-radius:9px;padding:10px 12px;border-left:4px solid #2f6fb3;line-height:1.55;}
   .story-note b{color:#0f3d73;}
+  .bid-note{font-size:13.5px;color:#4a3920;margin-top:12px;background:#fff8ea;border-radius:9px;padding:12px;border-left:4px solid var(--warn);line-height:1.55;}
+  .bid-note b{color:#7a4f09;}
+  .bid-note a{color:#7a4f09;font-weight:800;text-decoration:none;}
+  .bid-meta{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0;}
+  .bid-meta span{display:inline-block;background:#f6eddb;border:1px solid #ead9b7;border-radius:7px;padding:3px 8px;font-size:12.5px;font-weight:800;color:#6b4d19;}
 
   /* --- 예산 인포그래픽 카드 --- */
   .budget-grid{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));}
@@ -379,6 +384,140 @@ const DATA = [
   }
 ];
 
+const FESTIVAL_BIDS = {
+  suwon: [
+    {
+      match:['수원화성문화제'],
+      title:'제63회 수원화성문화제 행사운영 용역',
+      bidNo:'R26BK01487453-000',
+      amount:'사업금액 12.26억원',
+      schedule:'공고 2026.4.28 · 입찰마감 2026.5.19 16:00',
+      fit:'세계유산·외국인 방문객·지역상권 효과를 묶어 종합부문 대표 축제 영업소재로 활용',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01487453&bidPbancOrd=000'
+    },
+    {
+      match:['수원화성문화제'],
+      title:'2026년 정조대왕 능행차 공동재현 행사 용역',
+      bidNo:'공고번호 추가 확인 필요',
+      amount:'추정가격 약 8.6억원',
+      schedule:'2026.5월 공고 확인',
+      fit:'화성문화제와 같은 역사관광 동선의 연계 행사로 묶어 제안 가능',
+      source:'https://photo.swcf.or.kr/?bxPage=0&p=114'
+    }
+  ],
+  taebaek: [
+    {
+      match:['태백산 눈축제'],
+      title:'제33회 태백산 눈축제 총괄대행 용역',
+      bidNo:'R25BK01143988-000',
+      amount:'사업비 9.0억원',
+      schedule:'2026년 축제 운영 관련 공고',
+      fit:'예산·방문객 규모가 가장 큰 대표 겨울축제로 관광브랜드 회복 메시지에 적합',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R25BK01143988&bidPbancOrd=000'
+    },
+    {
+      match:['산나물'],
+      title:'2026년 태백 천상의 산나물 축제 대행 용역',
+      bidNo:'R26BK01417853-000',
+      amount:'배정예산 9,056만원',
+      schedule:'공고 2026.3.24 · 입찰마감 2026.3.30 10:00',
+      fit:'폐광지역의 봄 관광·지역특산물 소비를 연결하는 보조 영업소재',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01417853&bidPbancOrd=000'
+    }
+  ],
+  gwangmyeong: [
+    {
+      match:['페스티벌 광명'],
+      title:'2026 페스티벌 광명 기획운영대행 용역',
+      bidNo:'R26BK01476368-000',
+      amount:'기초금액 5.45억원',
+      schedule:'공고 2026.4.21 · 입찰마감 2026.5.11 17:00',
+      fit:'광명 축제 중 예산 1순위로 자원순환형 도시브랜드와 결합해 홍보 패키지 제안 가능',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01476368&bidPbancOrd=000'
+    },
+    {
+      match:['평생학습축제'],
+      title:'2026년 제23회 광명시 평생학습축제 행사 대행 용역',
+      bidNo:'R26BK01606167-000',
+      amount:'예산 1.1억원',
+      schedule:'제안/마감일은 원문 확인 필요',
+      fit:'시민참여·평생학습 의제를 자원순환 시민거버넌스와 연결하는 보조 카드',
+      source:'https://mybidwise.com/bid/bid_service/R26BK01606167'
+    }
+  ],
+  seongdong: [
+    {
+      match:['서울숲 재즈 페스티벌'],
+      title:'성동구 축제·관광 나라장터 직접 매칭 공고 미확인',
+      bidNo:'모니터링 키워드',
+      amount:'서울숲재즈페스티벌·크리에이티브X성수·응봉산 개나리축제',
+      schedule:'나라장터 수시 모니터링 필요',
+      fit:'공식 공고 확인 전까지는 정보공개청구와 구청 문화관광과 예산서 원문 대조 우선',
+      source:'https://www.g2b.go.kr/'
+    }
+  ],
+  yeongam: [
+    {
+      match:['영암왕인문화축제'],
+      title:'2025년 영암왕인문화축제 행사운영 및 홍보 용역',
+      bidNo:'20241240469-00',
+      amount:'사업비 7.0억원',
+      schedule:'2025년 축제 운영·홍보 공고',
+      fit:'왕인문화축제 홍보 집행 경험을 2026~2028 방문의 해 사전영업 근거로 활용',
+      source:'https://www.g2b.go.kr/'
+    },
+    {
+      match:['영암무화과축제'],
+      title:'2026년 영암무화과축제 행사대행용역',
+      bidNo:'R26BK01565121-000',
+      amount:'배정예산 8,000만원 · 추정가격 7,272만원',
+      schedule:'공고 2026.6.8 · 제안서 제출 2026.6.22',
+      fit:'지역특산물 소비와 지역순환경제형 평가 포인트를 연결하는 직접 매칭 공고',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01565121&bidPbancOrd=000'
+    }
+  ],
+  donggu: [
+    {
+      match:['충장축제'],
+      title:'제23회 광주 추억의 충장축제 프로그램 제작 및 총괄운영',
+      bidNo:'R26BK01455502-000',
+      amount:'추정가격 약 5.5억원',
+      schedule:'공고 2026.4.9 · 입찰마감 2026.4.30 17:00',
+      fit:'충장축제·버스킹월드컵 동시 개최권역을 묶어 원도심 문화관광 패키지로 제안',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01455502&bidPbancOrd=000'
+    },
+    {
+      match:[],
+      title:'제2회 동동페스티벌 운영 용역',
+      bidNo:'R26BK01583641-000',
+      amount:'기초금액 7,800만원',
+      schedule:'2026.6월 공고 확인',
+      fit:'충장상권·원도심 보행축 축제와 함께 묶는 보조 영업소재',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01583641&bidPbancOrd=000'
+    }
+  ],
+  yecheon: [
+    {
+      match:[],
+      title:'2026 도청신도시 버블런(Bubble Run) 행사대행 용역',
+      bidNo:'R26BK01543794-000',
+      amount:'배정예산 1.17억원 · 추정가격 1.06억원',
+      schedule:'공고 2026.5.26 · 입찰마감 2026.6.16 16:00',
+      fit:'도청신도시 생활권·가족 참여형 행사로 생활안정형 평가 스토리와 직접 연결',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01543794&bidPbancOrd=000'
+    },
+    {
+      match:[],
+      title:'제13회 경상북도 평생학습박람회-2026 예천 행사대행 용역',
+      bidNo:'R26BK01554951-000',
+      amount:'배정예산 3.3억원 · 추정가격 3.0억원',
+      schedule:'2026.6월 공고 확인',
+      fit:'교육·돌봄·정착 인프라를 생활안정형 메시지로 확장할 수 있는 관광/행사 공고',
+      source:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01554951&bidPbancOrd=000'
+    }
+  ]
+};
+
 // ---------- render helpers ----------
 const fmt = n => n===null||n===undefined ? '확인불가' : n.toLocaleString('ko-KR')+'억원';
 const pct = (a,b) => (a===null||b===null||!b) ? '-' : (a/b*100).toFixed(1)+'%';
@@ -483,6 +622,29 @@ function renderMuniSelector(){
 
 const TIER_LABEL = {1:'🥇 1순위 · 최우선 검토', 2:'🥈 2순위 · 우선검토', 3:'🥉 참고 · 보조 카드'};
 
+function festivalBidList(muniId, festivalName){
+  return (FESTIVAL_BIDS[muniId] || []).filter(b => {
+    if(!b.match || !b.match.length) return false;
+    return b.match.some(keyword => festivalName.includes(keyword) || keyword.includes(festivalName));
+  });
+}
+
+function looseFestivalBids(muniId){
+  return (FESTIVAL_BIDS[muniId] || []).filter(b => !b.match || !b.match.length);
+}
+
+function bidNoteHtml(bids){
+  if(!bids.length) return '';
+  return bids.map(b => `
+    <div class="bid-note">
+      <b>나라장터 매칭:</b> ${b.title}
+      <div class="bid-meta"><span>${b.bidNo}</span><span>${b.amount}</span><span>${b.schedule}</span></div>
+      <div><b>평가 적용:</b> ${b.fit}</div>
+      <a href="${b.source}" target="_blank" rel="noopener">공고/근거 보기</a>
+    </div>
+  `).join('');
+}
+
 function renderFestivalDetail(){
   const d = DATA.find(x=>x.id===currentMuniId);
   const fs = d.festivalSurvey || {};
@@ -513,8 +675,11 @@ function renderFestivalDetail(){
       </div>
       ${f.contact ? `<div class="fest-contact">담당: <b>${f.org||''}</b> · ${f.contact}</div>` : ''}
       ${f.storyFit ? `<div class="story-note">🔗 <b>평가 스토리 연계:</b> ${f.storyFit}</div>` : ''}
+      ${bidNoteHtml(festivalBidList(d.id, f.name))}
     </div>`;
   }).join('');
+
+  const looseBids = looseFestivalBids(d.id);
 
   document.getElementById('festivalDetail').innerHTML = `
     <div class="fest-detail-head">
@@ -523,6 +688,7 @@ function renderFestivalDetail(){
     </div>
     ${evalBox}
     <div class="fest-grid">${cards}</div>
+    ${looseBids.length ? `<div class="card" style="margin-top:20px;"><h3>기타 축제·관광 입찰</h3><p class="muni-meta">현재 표시된 축제 카드와 이름이 직접 일치하지 않지만, 해당 지자체의 축제·관광 영업소재로 함께 볼 공고입니다.</p>${bidNoteHtml(looseBids)}</div>` : ''}
     ${d.festivalBudgetDetail ? `<div class="card" style="margin-top:20px;"><h3>기타 관광인프라·행사 예산 항목(축제 외)</h3><ul class="plain">${d.festivalBudgetDetail.map(x=>`<li>${x}</li>`).join('')}</ul></div>` : ''}
     <div class="card" style="margin-top:20px;">
       <div class="toggle-src" onclick="this.nextElementSibling.classList.toggle('open')">출처 보기</div>
